@@ -85,14 +85,15 @@ JOBS = [
                  "Raised GPU utilization from **51% to 82%**, and cut provisioning time from 4 hours to 12 minutes.",
                  "Found high-availability and security weaknesses in cloud services and worked with Oracle product teams on fixes.",
              ])]),
-    dict(id="bkash", stats=[('3 weeks to 5 days', 'release cycle'), ('99.8%', 'Log4j patch coverage in 72 hours'), ('92%', 'fraud detection rate')], short="bKash", short_role="Principal System Analyst", years="2021 to 2022", **{"from": 2021.46, "to": 2022.2},
+    dict(id="bkash", stats=[('PCI-DSS', 'payment system reviewed, redesigned and made ready'), ('3 weeks to 5 days', 'release cycle'), ('92%', 'fraud detection rate')], short="bKash", short_role="Principal System Analyst", years="2021 to 2022", **{"from": 2021.46, "to": 2022.2},
          org="bKash Limited", roles=["Principal System Analyst, Reliability Engineering"], dates="Jun 2021 to Mar 2022", place="Dhaka, Bangladesh",
          scope="Bangladesh's largest mobile financial services platform, with 70M+ users. Two team leads as direct reports, and an 8-member machine learning team.",
          work=[("", [
+             "Led the **PCI-DSS readiness** work with my team: audited the payment system from its architecture to its source code, over several rounds with the PCI-DSS team.",
+             "**Re-architected the system** for PCI-DSS, in the cloud and on-premises, and took it to release.",
              "Shortened release cycles from **3 weeks to 5 days**.",
-             "Led the **Log4j incident response** across payment infrastructure, reaching 99.8% patch coverage in 72 hours.",
              "Led the machine learning team that built fraud detection models with a 92% detection rate, and the automated retraining pipelines behind them.",
-             "Designed PCI-DSS architecture on AWS for card payment services, and an event-driven system for 2.8 million events per hour.",
+             "Designed an event-driven system for 2.8 million events per hour.",
              "Coordinated teams moving the Merchant App from Microsoft Azure to on-premises infrastructure.",
              "Raised customer lifetime value by 18% with predictive analytics and A/B-tested campaigns.",
          ])]),
@@ -227,7 +228,7 @@ ARCH = [
          ],
          problem="Any system that touches card data falls under strict rules. If the boundary is loose, the whole platform has to meet them.",
          decisions=["Separate card data into its own zone, reached by very few services.", "Validate each transaction in several steps before money moves.", "Collect access records from all zones, so an audit has its evidence."],
-         result="Designed PCI-DSS architecture on AWS for card payment services while at bKash. Shown here as a general pattern."),
+         result="At bKash, my team and I reviewed the payment system from architecture to source code, re-architected it for PCI-DSS in the cloud and on-premises, and released it. Shown here as a general pattern."),
     dict(id="stores", title="Online stores that stay up in several regions",
          sum="A release and hosting design for large e-commerce sites with customers in several regions.",
          layers=[
@@ -256,7 +257,6 @@ REPOS = [
     ]),
     ("Security and software supply chain", [
         ("JALPA", "Python toolkit for log forensics, to find the main threat actor in server logs.", [("Code", GH + "JALPA-log-forensics-Python-Toolkit")]),
-        ("Log4j vulnerability simulation", "A safe lab that shows how the Log4Shell flaw works and how to fix it.", [("Code", GH + "log4j-vulnerability-simulation")]),
         ("Java dependency parser", "Reads Java source code and maps the dependencies between classes. TypeScript and Java.", [("Code", GH + "java-ast-dependency-parser-research")]),
     ]),
     ("Learning tools and engineering", [
@@ -327,9 +327,8 @@ PROJECTS = [
     ("National live streaming", "2022 to 2024", "Live", "Cloud, Lead role", "Designed the full cloud architecture for live cricket, for 10M+ concurrent viewers by design. [See the design](architecture.html#streaming)."),
     ("Bangladesh National Portal", "2022 to 2024", "Live", "Cloud, Public service, Lead role", "Designed the move of 30,000+ government websites to Oracle Cloud."),
     ("Global NGO cloud migration", "2022 to 2024", "Live", "Cloud, Lead role", "Led solution design for the ERP and cloud migration of one of the world's largest NGOs, working in 50+ countries."),
-    ("Log4j incident response", "2021", "Done", "Security, Payments, Lead role", "Led the response across bKash payment infrastructure: 99.8% patch coverage in 72 hours."),
+    ("PCI-DSS readiness, bKash", "2021 to 2022", "Done", "Cloud, Security, Payments, Lead role", "With my team, reviewed the payment system from architecture to source code, re-architected it for the cloud and on-premises, and released it. [See the pattern](architecture.html#payments)."),
     ("Fraud detection models", "2021 to 2022", "Done", "AI, Payments, Lead role", "Led the bKash machine learning team that built models with a 92% detection rate."),
-    ("Card payment security", "2021 to 2022", "Done", "Cloud, Security, Payments, Lead role", "Designed PCI-DSS architecture on AWS for card payment services. [See the pattern](architecture.html#payments)."),
     ("Multi-region online stores", "2019 to 2021", "Done", "Cloud, Lead role", "Led cloud hosting and releases for US online stores, with 99.99% uptime. [See the design](architecture.html#stores)."),
 ]
 
@@ -389,6 +388,6 @@ QUESTIONS = [
     ("Can we trust the answer?", "Let it answer only from known sources, and check every citation by program.", [("Auburn University", "CodeCite: 92% citation accuracy"), ("Orange BD", "AI and retrieval for myGov and HeyHomeX")]),
     ("What will it cost to run?", "Send each task to the smallest model that can do it, and keep the hardware busy.", [("Orange BD", "model routing and token cost control"), ("Oracle", "GPU utilization raised from 51% to 82%")]),
     ("Will it hold on the busiest day?", "Measure the traffic first, size for the peak, and let the edge take most of the load.", [("Oracle", "national live streaming, designed for 10M+ concurrent viewers"), ("bKash", "event-driven design for 2.8 million events per hour")]),
-    ("Is our data safe?", "Keep sensitive data in a small zone that few services can reach, and log every access.", [("bKash", "PCI-DSS architecture for card payments"), ("bKash", "Log4j response: 99.8% patched in 72 hours")]),
+    ("Is our data safe?", "Keep sensitive data in a small zone that few services can reach, and log every access.", [("bKash", "payment system reviewed, redesigned and made ready for PCI-DSS")]),
     ("Who is in charge, people or AI?", "AI proposes, a person approves, and the rules are written down.", [("Orange BD", "50+ AI agents under configured rules, with human review"), ("Cities Deliver", "proposal in which people make the decisions")]),
 ]
