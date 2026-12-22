@@ -54,11 +54,11 @@ def page(name, title, desc, body, head=""):
 {head}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="top"><div class="wrap"><a class="brand" href="index.html">Jahidul Arafat</a><nav aria-label="Main">{nav}</nav></div></div>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">Jahidul Arafat</a><button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main">{nav}</nav></div></div>
 <main id="main">
 {body}
 </main>
-<footer><div class="wrap"><p><strong>Jahidul Arafat</strong><br><a href="mailto:jahidapon@gmail.com">jahidapon@gmail.com</a></p><p class="links">{links}</p></div></footer>
+<footer><div class="wrap"><p class="mail"><a href="mailto:jahidapon@gmail.com">jahidapon@gmail.com</a></p><p class="links">{links}</p></div></footer>
 </body>
 </html>
 """
@@ -84,7 +84,7 @@ def table(cols, body):
 def figure(fid, title, plain, chart, more="", label="For researchers: method and data", tag="h3", source=""):
     more = f"<details><summary>{label}</summary><div>{more}</div></details>" if more else ""
     source = f'<p class="src">{t(source)}</p>' if source else ""
-    return f'<figure class="fig" id="{fid}"><figcaption><{tag}>{t(title)}</{tag}><p>{t(plain)}</p></figcaption><div class="chart">{chart}</div>{source}{more}</figure>'
+    return f'<figure class="fig{" full" if tag == "h2" else ""}" id="{fid}"><figcaption><{tag}>{t(title)}</{tag}><p>{t(plain)}</p></figcaption><div class="chart">{chart}</div>{source}{more}</figure>'
 
 
 def tabs(label, panels):
@@ -284,8 +284,8 @@ def rows(items):
     return '<dl class="rows">' + "".join(f"<div><dt>{t(a)}</dt><dd>{t(b)}</dd></div>" for a, b in items) + "</dl>"
 
 
-def band(body, sid=""):
-    return f'<section{f" id={sid}" if sid else ""}><div class="wrap">{body}</div></section>'
+def band(body, sid="", cls=""):
+    return f'<section{f" id={sid}" if sid else ""}{f" class={cls}" if cls else ""}><div class="wrap">{body}</div></section>'
 
 
 F_CUTS = figure("results", "Work that got faster", "The same work, before and after I changed how it was done.", cuts(), tag="h2")
@@ -307,11 +307,11 @@ nums = "".join(f"<div><dt>{t(b)}</dt><dd>{t(a)}</dd></div>" for a, b in NUMBERS)
 page("index.html", "Jahidul Arafat", "Technology leader in AI, security, cloud, fintech, and avatar and voice technology. Chief Technology Advisor (Fractional CTO), and Presidential Graduate Research Fellow at Auburn University, USA.",
      f"""<div class="hero"><div class="wrap"><h1>Jahidul Arafat</h1>
 <p class="tag">Technology leader across AI, security, cloud, fintech, and avatar and voice technology</p>
-<p>Chief Technology Advisor (Fractional CTO), Orange Business Development Ltd.<br>PhD in AI safety, in progress, Auburn University, USA<br>Presidential Graduate Research Fellow and Woltosz Fellow</p>
+<ul class="roles"><li><b>Chief Technology Advisor (Fractional CTO)</b>Orange Business Development Ltd.</li><li><b>PhD in AI safety, in progress</b>Auburn University, USA</li><li><b>Presidential Graduate Research Fellow and Woltosz Fellow</b>Auburn University, USA</li></ul>
 <p class="links">{"".join(f'<a href="{u}">{n}</a>' for n, u in CONTACT)}<a href="mailto:jahidapon@gmail.com">Email</a></p></div></div>
 <div class="wrap"><p class="motto">I take new technology from research to secure systems in production.</p><dl class="nums">{nums}</dl></div>"""
-     + band(F_ASK) + band(F_LIMITS("h2") + '<p class="next"><a href="research.html">See all research</a></p>') + band(F_CUTS) + band(F_CITY("h2") + '<p class="next"><a href="projects.html">See all major projects</a></p>')
-     + band(f'<figure class="fig"><figcaption><h2>Career</h2><p>Tap a row to read more.</p></figcaption><div class="chart">{timeline()}</div></figure>'), LD)
+     + band(F_ASK) + band(F_LIMITS("h2") + '<p class="next"><a href="research.html">See all research</a></p>', cls="dark") + band(F_CUTS) + band(F_CITY("h2") + '<p class="next"><a href="projects.html">See all major projects</a></p>')
+     + band(f'<figure class="fig full"><figcaption><h2>Career</h2><p>Tap a row to read more.</p></figcaption><div class="chart">{timeline()}</div></figure>'), LD)
 
 # Experience
 page("experience.html", "Experience | Jahidul Arafat", "Work history of Jahidul Arafat: Orange Business Development, Auburn University, Oracle, bKash, Harris Web Works and university teaching.",

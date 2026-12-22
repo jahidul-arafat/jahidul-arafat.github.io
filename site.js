@@ -16,6 +16,10 @@ const picker = (label, names, onPick) => {
   return [row, choose];
 };
 
+// Menu on small screens
+const menu = document.querySelector('.menu');
+menu.onclick = () => menu.setAttribute('aria-expanded', menu.getAttribute('aria-expanded') !== 'true');
+
 // One panel at a time
 document.querySelectorAll('[data-tabs]').forEach(box => {
   const panels = [...box.querySelectorAll('.panel')];
