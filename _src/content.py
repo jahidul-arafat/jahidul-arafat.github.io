@@ -19,8 +19,8 @@ NUMBERS = [
 ]
 
 JOBS = [
-    dict(id="orange", stats=[('About 20', 'people led in 3 countries'), ('10', 'direct reports'), ('95%', 'less manual deployment work')], short="Orange BD", short_role="Chief Technology Advisor", years="2025 to now", **{"from": 2025.54, "to": None},
-         org="Orange Business Development Ltd.", roles=["Chief Technology Advisor"], dates="Jul 2025 to present", place="Remote; company in Dhaka, Bangladesh",
+    dict(id="orange", stats=[('About 20', 'people led in 3 countries'), ('10', 'direct reports'), ('95%', 'less manual deployment work')], short="Orange BD", short_role="Chief Technology Advisor (Fractional CTO)", years="2025 to now", **{"from": 2025.54, "to": None},
+         org="Orange Business Development Ltd.", roles=["Chief Technology Advisor (Fractional CTO)"], dates="Jul 2025 to present", place="Remote; company in Dhaka, Bangladesh",
          scope="Advises the CEO, CTO and team leads, and leads a cross-functional team.",
          work=[
              ("Digital government", [
@@ -101,7 +101,7 @@ JOBS = [
          scope="US e-commerce agency. Five direct reports, with teams in the USA, Bangladesh and China.",
          work=[("", [
              "Cut deployment time from **2 hours to 15 minutes**, infrastructure cost by 25% and production incidents by 71%.",
-             "Built a multi-region cloud platform on AWS with **99.99% uptime**, using GitOps, Terraform, canary releases and CI/CD.",
+             "Built a multi-region cloud platform on AWS with **99.99% uptime**, using GitOps, canary releases and CI/CD on Jenkins, Ansible and Docker.",
              "Scaled Magento e-commerce to 10M+ products and improved page-load time by 79%.",
              "Automated GDPR data privacy checks and passed all 12 audit reviews.",
              "Cut a 13-stage pipeline from 8 hours to 45 minutes.",
@@ -233,7 +233,7 @@ ARCH = [
          layers=[
              ("Change", [("Git", "code and settings"), ("CI pipeline", "build, test, compliance checks"), ("Image registry", "approved builds")]),
              ("Release", [("GitOps controller", "regions follow Git"), ("Canary release", "a small share of users first")], "approved version"),
-             ("Region A and region B", [("Container platform", "same setup from Terraform"), ("Service mesh", "traffic control between services"), ("Store application", "Magento")], "same version in both regions"),
+             ("Region A and region B", [("Container platform", "same setup, defined in code"), ("Service mesh", "traffic control between services"), ("Store application", "Magento")], "same version in both regions"),
              ("Data", [("Cache", "Redis with automatic failover"), ("Database", "copies in each region")], "reads and writes"),
          ],
          problem="Releases took hours and carried risk, and stores in several regions had to stay online while they changed.",
@@ -252,7 +252,7 @@ REPOS = [
         ("GraphRAG-GRC", "Knowledge graph and retrieval for comparing data protection rules across countries. Python, Neo4j.", [("Code", GH + "GraphRAG-GRC")]),
         ("Multi-agent RAG", "Agents that cooperate in five patterns over documents and SQL databases.", [("Code", "https://gitlab.com/jza0145/autogen_multiagent_hybrid_datasource")]),
         ("Enhanced DCGAN", "Image generation framework for MNIST and CIFAR-10, with an installable test package. PyTorch.", [("Code", GH + "gan-mnist-cifar")]),
-        ("AWS GenAI architecture visualizer", "Interactive view of how language models are trained on AWS, with cost and GPU use.", [("Code", GH + "aws_genai_architecture"), ("Live templates", LIVE + "genai_model_training_architecture/")]),
+        ("AWS GenAI architecture visualizer", "Interactive view of how language models are trained on AWS, with cost and GPU use.", [("Code", GH + "aws_genai_architecture")]),
     ]),
     ("Security and software supply chain", [
         ("JALPA", "Python toolkit for log forensics, to find the main threat actor in server logs.", [("Code", GH + "JALPA-log-forensics-Python-Toolkit")]),
@@ -268,9 +268,9 @@ REPOS = [
 ]
 
 EDUCATION = [
-    ("PhD, Computer Science and Software Engineering", "Auburn University, USA. In progress since 2024, expected December 2027. Research in AI safety. CGPA 3.94 out of 4.00."),
-    ("Presidential Graduate Research Fellowship", "Auburn University, USA, since 2024."),
-    ("Woltosz Fellowship", "Four-year fellowship, Auburn University, USA, since 2024."),
+    ("PhD, Computer Science and Software Engineering", "Auburn University, USA. In progress since 2024, expected December 2027. Research in AI safety. CGPA 4.00 out of 4.00."),
+    ("Presidential Graduate Research Fellowship", "Auburn University, USA. 2024 to present, active."),
+    ("Woltosz Fellowship", "Four-year fellowship, Auburn University, USA. 2024 to present, active."),
     ("MSc, Information System Security", "Bangladesh University of Professionals, 2024."),
     ("MSc (TE), Computer Science and IT", "Islamic University of Technology, 2011."),
     ("BSc, Computer Science and Engineering", "University of Dhaka, 2008."),
@@ -348,7 +348,6 @@ GUARD_NODES = ["Message", "Input check", "Model and its rules", "Output check", 
 ATTACKS = [
     ("Prompt injection", [0, 1], "Hidden instructions arrive inside a message or a document, and the model may obey them as if its owner wrote them."),
     ("Jailbreak", [2], "The attacker uses role-play or tricks to talk the model out of its own rules."),
-    ("Many-turn pressure", [1, 2], "Each message looks harmless alone. The conversation moves step by step to a place it should not reach."),
     ("Adaptive attacker", [1, 2, 3], "The attacker studies each refusal and tries again, so a defense that only passed a fixed test can still fail."),
 ]
 

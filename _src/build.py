@@ -298,16 +298,16 @@ F_CITY = lambda tag="h3": figure("cities", "Cities Deliver: AI for public servic
 
 F_ASK = figure("questions", "Six questions leaders ask about AI and cloud", "My answers, and where I have done the work: in research, and in production at Orange BD, Oracle and bKash.", questions(), tag="h2")
 F_LIMITS = lambda tag="h3": figure("limits", "Where an AI application gets attacked", "My PhD work asks how to keep an AI application on its job while someone tries to push it off.", guard(),
-    "<p>Attacks are studied in fixed, adaptive and multi-turn form, on open-weight models that I quantize and serve on a university GPU server. The figure explains the problem and shows no results, because the papers are still in preparation.</p>", label="For researchers: status", tag=tag)
+    "<p>Attacks are studied in fixed and adaptive form, on open-weight models that I quantize and serve on a university GPU server. The figure explains the problem and shows no results, because the papers are still in preparation.</p>", label="For researchers: status", tag=tag)
 
 # Home
-LD = """<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jahidul Arafat","url":"%s","jobTitle":"Chief Technology Advisor","worksFor":{"@type":"Organization","name":"Orange Business Development Ltd."},"affiliation":{"@type":"CollegeOrUniversity","name":"Auburn University"},"sameAs":[%s]}</script>
+LD = """<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jahidul Arafat","url":"%s","jobTitle":"Chief Technology Advisor (Fractional CTO)","worksFor":{"@type":"Organization","name":"Orange Business Development Ltd."},"affiliation":{"@type":"CollegeOrUniversity","name":"Auburn University"},"sameAs":[%s]}</script>
 """ % (SITE, ",".join(f'"{u}"' for _, u in CONTACT))
 nums = "".join(f"<div><dt>{t(b)}</dt><dd>{t(a)}</dd></div>" for a, b in NUMBERS)
-page("index.html", "Jahidul Arafat", "Technology leader in AI, security, cloud, fintech, and avatar and voice technology. Chief Technology Advisor and Presidential Graduate Research Fellow at Auburn University, USA.",
+page("index.html", "Jahidul Arafat", "Technology leader in AI, security, cloud, fintech, and avatar and voice technology. Chief Technology Advisor (Fractional CTO), and Presidential Graduate Research Fellow at Auburn University, USA.",
      f"""<div class="hero"><div class="wrap"><h1>Jahidul Arafat</h1>
 <p class="tag">Technology leader across AI, security, cloud, fintech, and avatar and voice technology</p>
-<p>Chief Technology Advisor, Orange Business Development Ltd.<br>Presidential Graduate Research Fellow in AI safety, Auburn University, USA</p>
+<p>Chief Technology Advisor (Fractional CTO), Orange Business Development Ltd.<br>PhD in AI safety, in progress, Auburn University, USA<br>Presidential Graduate Research Fellow and Woltosz Fellow</p>
 <p class="links">{"".join(f'<a href="{u}">{n}</a>' for n, u in CONTACT)}<a href="mailto:jahidapon@gmail.com">Email</a></p></div></div>
 <div class="wrap"><p class="motto">I take new technology from research to secure systems in production.</p><dl class="nums">{nums}</dl></div>"""
      + band(F_ASK) + band(F_LIMITS("h2") + '<p class="next"><a href="research.html">See all research</a></p>') + band(F_CUTS) + band(F_CITY("h2") + '<p class="next"><a href="projects.html">See all major projects</a></p>')
@@ -352,7 +352,7 @@ page("architecture.html", "Architecture | Jahidul Arafat", "Architecture designs
      intro("Architecture", "Five designs. Follow a request through each one, step by step. Employer work is shown as a general pattern.")
      + f'<div class="wrap"><nav class="jump" aria-label="Designs">{index}</nav></div>'
      + "".join(arch(a) for a in ARCH)
-     + section("LLM training and serving templates", f'<ul class="tpl">{tpl}</ul>', intro="Eight reference designs for large language models. [Open the interactive version](https://jahidul-arafat.github.io/genai_model_training_architecture/)."))
+     + section("LLM training and serving templates", f'<ul class="tpl">{tpl}</ul>', intro="Eight reference designs for large language models."))
 
 # Projects
 body = intro("Projects", "The systems I designed, led or helped build, and the code I share.")
