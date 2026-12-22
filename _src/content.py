@@ -242,7 +242,7 @@ ARCH = [
 ]
 
 TEMPLATES = [
-    ("Managed pipelines", "Amazon SageMaker"), ("Container clusters", "Amazon EKS"), ("Batch high-performance computing", "AWS Batch"), ("Large data processing", "Amazon EMR with Spark"),
+    ("Managed pipelines", "Amazon SageMaker"), ("Container clusters", "managed containers on AWS"), ("Batch high-performance computing", "AWS Batch"), ("Large data processing", "Amazon EMR with Spark"),
     ("Serverless containers", "AWS Fargate"), ("Research clusters", "AWS ParallelCluster"), ("Hybrid and multi-cloud", "several providers and on-premises"), ("Edge federated learning", "training close to the data"),
 ]
 
