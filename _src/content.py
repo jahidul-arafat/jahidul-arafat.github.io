@@ -40,7 +40,7 @@ CASES = [
          fact="Reviewed, redesigned, released and made ready for PCI-DSS",
          story=["I led the readiness work at a company with tens of millions of users. My team and I reviewed the payment system from its architecture down to the source code, over several rounds with the PCI-DSS team there. We then redesigned it, in the cloud and on-premises, and took it to release."],
          lanes=[
-             ("Outside", "person", [("app", "Customer app", ""), ("net", "Card networks", "Visa, Mastercard, Amex")]),
+             ("Outside", "person", [("app", "Customer app", ""), ("net", "Card networks", "approve or decline")]),
              ("Public zone", "system", [("fw", "Web firewall", "filters traffic"), ("plb", "Load balancer", "encrypted only")]),
              ("Application zone", "ai", [("pay", "Payment service", "validates in steps"), ("wal", "Wallet connector", "moves the balance")]),
              ("Card data zone", "attack", [("card", "Card processing", "smallest service"), ("vault", "Encrypted store", "keys kept apart")]),
@@ -105,7 +105,7 @@ CASES = [
              ("Change", "person", [("git", "Git", "code and settings")]),
              ("Build", "system", [("ci", "CI pipeline", "build, test, compliance"), ("img", "Image registry", "approved builds")]),
              ("Release", "ai", [("ops", "GitOps controller", "regions follow Git"), ("can", "Canary release", "a few users first")]),
-             ("Regions", "system", [("ra", "Region A", "containers, Magento"), ("rb", "Region B", "same setup")]),
+             ("Regions", "system", [("ra", "Region A", "online shop"), ("rb", "Region B", "same setup")]),
              ("Data", "data", [("red", "Cache", "automatic failover"), ("dbs", "Database", "copy in each region")]),
          ],
          steps=[
