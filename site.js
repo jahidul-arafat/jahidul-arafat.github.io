@@ -160,6 +160,22 @@ if (list) {
   show();
 }
 
+// Certificates open over the page, full screen. Without this script the link opens the picture itself.
+$$('a[href$=".jpg"]').forEach(link => link.addEventListener('click', e => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  const box = make('dialog', 'full'), img = make('img'), close = make('button', '', 'Close');
+  img.src = link.href;
+  img.alt = 'Certificate: Presidential Graduate Research Fellowship, Auburn University, 2024-2025, awarded to Jahidul Arafat';
+  box.setAttribute('aria-label', 'Certificate');
+  close.type = 'button';
+  box.append(close, img);
+  box.onclick = () => box.close();
+  box.onclose = () => { box.remove(); link.focus(); };
+  document.body.append(box);
+  box.showModal();
+}));
+
 // Tooltip for every mark, by pointer, touch or keyboard
 const tip = make('div');
 tip.id = 'tip';

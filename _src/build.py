@@ -230,7 +230,7 @@ LINKS = '<a href="mailto:jahidapon@gmail.com">jahidapon@gmail.com</a>' + "".join
 intro = "".join(f"<p>{t(p)}</p>" for p in INTRO)
 chosen = "".join(f'<li><h3><a href="{u}">{t(n)}</a></h3><p class="meta">{t(w)}</p><p>{t(d)}</p></li>' for n, w, d, u in SELECTED)
 page("index.html", "Jahidul Arafat, fractional CTO and AI safety researcher", TAGLINE,
-     f'<div class="intro"><img src="portrait.jpg" width="800" height="800" alt="Portrait of Jahidul Arafat"><div><h1>Jahidul Arafat</h1><p class="tag">{t(TAGLINE)}</p>{intro}<p class="more"><a href="advising.html">When to call me</a><a href="about.html">The longer story</a><a href="advising.html#contact">Contact</a></p></div></div><section class="selected"><h2>Selected work</h2><ul>{chosen}</ul></section>', LD)
+     f'<div class="intro"><div class="side"><img src="portrait.jpg" width="800" height="800" alt="Portrait of Jahidul Arafat"><a href="presidential-fellowship.jpg"><img src="presidential-fellowship-small.jpg" width="680" height="527" alt="Certificate, opens full screen:"> <span>Presidential Graduate Research Fellowship</span></a></div><div><h1>Jahidul Arafat</h1><p class="tag">{t(TAGLINE)}</p>{intro}<p class="more"><a href="advising.html">When to call me</a><a href="about.html">The longer story</a><a href="advising.html#contact">Contact</a></p></div></div><section class="selected"><h2>Selected work</h2><ul>{chosen}</ul></section>', LD)
 
 
 def decisions(items, title="Decisions and trade-offs"):
