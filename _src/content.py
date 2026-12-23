@@ -24,9 +24,9 @@ INTRO = [
 # title, years, one or two sentences, link
 SELECTED = [
     ("AI in office work", "2025 to present", "Invoices, sales leads and staff questions. The invoice error rate fell from 7% to 1%, and the time to find an answer from 20 minutes to 30 seconds.", "projects.html#impact"),
-    ("A payment system made ready for PCI-DSS", "2021 to 2022", "My team and I reviewed the system from architecture to source code, redesigned it around the smallest possible card data zone, and released it.", "projects.html#payments"),
-    ("Live cricket for ten million viewers at once", "2022 to 2024", "Most of the audience arrives within minutes, and a failure cannot be replayed. I designed the cloud platform and sized it for that moment.", "projects.html#streaming"),
-    ("Inside a national government platform", "2025 to present", "With my team I redesigned the internal architecture of a one-stop platform for government services. It is in use today.", "projects.html#government"),
+    ("A payment system made ready for PCI-DSS", "2021 to 2022", "My team and I reviewed the system from architecture to source code, redesigned it for PCI-DSS, in the cloud and on-premises, and released it.", "projects.html#payments"),
+    ("Live cricket, designed for ten million viewers at once", "2022 to 2024", "Most of the audience arrives within minutes, and a failure during play cannot be repaired later. I designed the cloud platform and sized it for that moment.", "projects.html#streaming"),
+    ("Inside a national government platform", "2025 to present", "With the team I redesigned the internal architecture of a one-stop platform for government services. It is in use today.", "projects.html#government"),
     ("Keeping an AI application on its task", "PhD, 2024 to present", "Passing a fixed test says little about an attacker who learns from each refusal. I test defenses against attackers who learn.", "research.html#limits"),
 ]
 
@@ -37,25 +37,24 @@ CASES = [
     dict(id="impact", menu="AI in office work"),
     dict(id="payments", menu="Payments under PCI-DSS", title="A payment system made ready for PCI-DSS",
          sum="PCI-DSS is the security standard for payment cards. It covers every part that stores, processes or transmits card data, and what connects to it. So the first design question is how few parts that can be.",
-         fact="Reviewed, redesigned, released and made ready for PCI-DSS",
-         story=["I led the readiness work at a company with tens of millions of users. My team and I reviewed the payment system from its architecture down to the source code, over several rounds with the PCI-DSS team there. We then redesigned it, in the cloud and on-premises, and took it to release."],
+         story=["I led the readiness work at a leading fintech. My team and I reviewed the payment system from its architecture down to the source code, over several rounds with the PCI-DSS team there. We then redesigned it, in the cloud and on-premises, and took it to release."],
          lanes=[
-             ("Outside", "person", [("app", "Customer app", ""), ("net", "Card networks", "approve or decline")]),
+             ("Outside", "person", [("app", "Customer app", "")]),
              ("Public zone", "system", [("fw", "Web firewall", "filters traffic"), ("plb", "Load balancer", "encrypted only")]),
              ("Application zone", "ai", [("pay", "Payment service", "validates in steps"), ("wal", "Wallet connector", "moves the balance")]),
              ("Card data zone", "attack", [("card", "Card processing", "smallest service"), ("vault", "Encrypted store", "keys kept apart")]),
-             ("Evidence", "data", [("log", "Access log", "who touched what"), ("mon", "Monitoring", "alerts and review")]),
+             ("Networks and records", "data", [("net", "Card networks", "approve or decline"), ("log", "Access log", "who touched what"), ("mon", "Monitoring", "alerts and review")]),
          ],
          steps=[
              ("app>fw fw>plb plb>pay", "A payment arrives encrypted, passes the firewall and is checked in several steps.", ""),
              ("pay>card card>vault", "Only the payment service may call the card data zone.", ""),
              ("card>net net>card", "The card network approves or declines the payment.", ""),
              ("card>pay pay>wal", "Only after approval does the balance move.", "ok"),
-             ("pay>log card>log log>mon", "Each zone records who touched what, ready for the audit.", ""),
+             ("card>log log>mon", "The card zone records who touched what, ready for the audit.", ""),
          ],
          decisions=["**Give card data its own zone, reached by very few services.** What stays outside is easier to change and to audit. Every payment now depends on that small zone, so it has to be the most reliable part.", "**Move the balance last.** It moves only after the card network has approved. If that last step fails, the payment has to be retried safely or reversed.", "**Collect evidence while the system runs.** Access records are then ready when an auditor asks."],
          result=""),
-    dict(id="streaming", menu="Live streaming at peak", label="A general pattern, viewer side only. Video ingest, encoding and origin are not drawn.", title="Live cricket for ten million viewers at once",
+    dict(id="streaming", menu="Live streaming at peak", label="A general pattern, viewer side only. Video ingest, encoding and origin are not drawn.", title="Live cricket, designed for ten million viewers at once",
          sum="Most of the audience arrives within minutes, and a failure during play cannot be repaired later.",
          fact="Designed for 10M+ concurrent viewers and 99.9% availability",
          story=["I was the cloud architect for a national cricket streaming platform, from the first traffic analysis to go-live, working with streaming providers abroad. The useful question is not only how much traffic will come, but which requests have to reach the core at all. Video almost never does. Signing in and checking who may watch do."],
@@ -67,17 +66,17 @@ CASES = [
              ("Data", "data", [("ch", "Cache", "answers first"), ("db", "Database cluster", "highly available"), ("ev", "Event stream", "live analytics")]),
          ],
          steps=[
-             ("mob>waf waf>lb lb>play lb>cat", "The match starts and everyone signs in at once. Harmful traffic is filtered out.", ""),
+             ("mob>waf web>waf tv>waf waf>lb lb>play lb>cat", "The match starts and everyone signs in at once. Harmful traffic is filtered out.", ""),
              ("play>ch ch>db", "Playback checks who may watch. It asks the cache first, so the database sees very little.", ""),
              ("mob>cdn web>cdn tv>cdn", "From here on, the players ask the edge for video.", ""),
              ("cdn>mob cdn>web cdn>tv", "The edge serves it from nearby, so most of the traffic ends there.", "ok"),
-             ("scale>play scale>cat play>ev", "Capacity grows with demand, and analytics runs on its own stream.", "ok"),
+             ("scale>play scale>cat play>ev", "Capacity prepared before the match carries the first rush, and scaling adds more if needed. Analytics runs on its own stream.", "ok"),
          ],
-         decisions=["**Let the edge carry the video.** The core then handles only sign-in, playback rights and the catalogue.", "**Prepare capacity before the match.** Automatic scaling reacts after the crowd has arrived. The price is hardware that sits idle between matches.", "**Keep analytics on its own stream.** A slow report then cannot slow down playback."],
+         decisions=["**Let the edge carry the video.** The core then handles only sign-in, playback rights and the catalogue.", "**Prepare capacity before the match.** Automatic scaling reacts after the crowd has arrived. The price is paying for capacity that may sit idle.", "**Keep analytics on its own stream.** A slow report then cannot slow down playback."],
          result="The platform is live. The viewer and availability figures are design targets, not measured peaks."),
     dict(id="government", menu="Digital government", title="Inside a national government platform",
          sum="A citizen gives the same facts to one office after another, because each office keeps its own registry. Merging the registries looks tidy, until someone asks who owns the data.",
-         story=["With my team I redesigned the internal architecture of a national one-stop platform for government services, and worked on its AI. The new architecture is in use today.", "The figure is a separate, general pattern from my architecture work: a digital government interoperability platform. Each registry stays where it is, and the platform connects them."],
+         story=["With the team I redesigned the internal architecture of a national one-stop platform for government services, and worked on its AI. The new architecture is in use today.", "The figure is a separate, general pattern from my architecture work: a digital government interoperability platform. Each registry stays where it is, and the platform connects them."],
          lanes=[
              ("Channels", "person", [("portal", "Citizen portal", "web and mobile"), ("staff", "Staff portal", "review and decide")]),
              ("Trust", "system", [("sso", "Single sign-on", "who is asking"), ("consent", "Consent", "what they allow"), ("sign", "eSignature", "sign and verify")]),
@@ -151,14 +150,14 @@ CASES = [
              ("live>sum sum>ins", "When the talk ends, the main insights are ready.", "ok"),
          ],
          decisions=["**Several small agents, each with one job.** Each can be tested and replaced alone.", "**Suggestions go to the host only.** A person always decides what is said, so a weak suggestion can be ignored."],
-         result="Designed with my team on commercial language models."),
+         result="Designed with the team on commercial language models."),
     dict(id="avatar", menu="AI presenter", title="An AI presenter with limits on what it can say",
          sum="On a stage there is no time to review an answer. If the avatar says something private, the audience has already heard it.",
-         story=["AUBRIA is Auburn University's AI presenter: it listens, answers and speaks in real time. I co-developed it, and in 2026 we presented an opening keynote together, with a colleague, in New York, USA."],
+         story=["AUBRIA is Auburn University's AI presenter: it listens, answers and speaks in real time. I co-developed it, and in 2026 a colleague and I presented an opening keynote with it in New York, USA."],
          lanes=[
              ("Audience", "person", [("ppl", "Visitor", "asks out loud")]),
              ("Think", "ai", [("conv", "Conversational AI", "finds the answer")]),
-             ("Protect", "data", [("ctrl", "Layered controls", "hold private information")]),
+             ("Protect", "data", [("ctrl", "Layered controls", "hold back private information")]),
              ("Speak", "system", [("voice", "Voice synthesis", ""), ("lip", "Lip sync", "sound and mouth match"), ("face", "Face pipeline", "several identities")]),
              ("Stage", "person", [("aub", "AUBRIA answers", "live")]),
          ],
@@ -185,7 +184,7 @@ CASES = [
          steps=[
              ("user>mgr mgr>pick", "A task comes in. The manager looks at what kind of cooperation it needs.", ""),
              ("pick>par pick>spec", "Two patterns fit this task: work in parallel, then an expert review.", ""),
-             ("par>vec par>sql par>cache", "The agents reach documents and databases through one shared way.", ""),
+             ("par>vec par>sql par>cache", "The agents reach documents and databases through the same interface.", ""),
              ("vec>par sql>par cache>par par>spec", "They bring the facts together, and the expert checks them.", ""),
              ("spec>val val>user", "The combined answer is validated before the user sees it.", "ok"),
          ],
@@ -208,7 +207,7 @@ IMPACT = [
 ]
 
 CITY_TEXT = [
-    "I was lead AI solution architect for a proposal on AI in city services, and designed it with my team. In it, AI sorts, groups and suggests, and an officer decides.",
+    "I was lead AI solution architect for a proposal on AI in city services, and designed it with the team. In it, AI sorts, groups and suggests, and an officer decides.",
     "The proposal has been submitted. It is not an award.",
 ]
 
@@ -228,9 +227,9 @@ CITY_DECISIONS = ["**AI never approves.** This is slower than full automation. I
 
 # what, years and status, one or two sentences
 OTHER = [
-    ("A national web platform moved to the cloud", "2022 to 2024, live", "I designed the move of tens of thousands of government websites and their database."),
-    ("An ERP used in more than 50 countries", "2022 to 2024, live", "I led solution design for the ERP and cloud migration of one of the world's largest non-governmental organizations."),
-    ("A claims system, 40% faster to resolve", "Since 2025, delivered", "I was enterprise architect for this system, built for an international organization in Southeast Asia."),
+    ("A national web platform moved to the cloud", "2022 to 2024, live", "I designed the move of a large number of government websites and their database."),
+    ("ERP and cloud migration for a global non-profit", "2022 to 2024, live", "I led solution design for the ERP and its move to the cloud, for an organization that works in more than 50 countries."),
+    ("A claims system that cut resolution time by 40%", "Since 2025, delivered", "I was enterprise architect for this system, built for an international organization in Southeast Asia."),
     ("AI for a US real estate platform", "2025 to present, live", "I am its AI architect, and managed the development team."),
     ("A national e-services platform", "2026, in progress", "I wrote the initial technical design, presented it to government and funders, and lead the AI design."),
     ("Retail intelligence for the UK", "2025 to present, in build", "I lead the design of the system and its recommendation engine."),
@@ -257,14 +256,14 @@ RESEARCH = dict(
     hidden=("How much software do you not know you are running?",
             "You choose one package, and it brings others that you never chose. I counted them in 500 open-source projects across 10 ecosystems.",
             ["JavaScript's npm has the reputation, but Java's Maven multiplies most: about 25 hidden packages for each chosen one on average, against 4 for npm. Some Maven projects are far above the rest, so the middle project, at 4, is worth reading too.",
-             "The multiplier shows how fast the risk grows. The total shows how much there is to watch, and there npm is slightly ahead. In separate call-graph work, only 7.3% of reported indirect vulnerabilities were in code the application could reach."]),
+             "The multiplier shows how fast the list grows. The total shows how much there is to watch, and there npm is slightly ahead. In separate call-graph work, only 7.3% of reported indirect vulnerabilities were in code the application could reach."]),
     privacy=("What does privacy cost, and who can pay less?",
              "Factories or hospitals can train one model without sharing their data. The stronger the privacy protection, the less the model learns.",
-             ["Experts already know rules that the data must obey. Compared with the standard method, giving the model those rules cut the lost accuracy by about half or more at every privacy level I tested. Compared with the best alternative, it cut it by a quarter to two fifths.",
+             ["Experts already know rules that the data must obey. Compared with the standard method, giving the model those rules cut the lost accuracy by about half or more at every privacy level I tested. Compared with the best alternative, the loss was 25% to 43% smaller.",
               "The sites were simulated by splitting one public dataset. It still has to be tried on sites that are truly separate."]),
     skin=("Why does medical AI fail on new patients?",
-          "Much attention goes to skin tone, with good reason. In our tests, a change in the diseases themselves mattered more.",
-          ["A model trained on cancer-focused images fell from 0.62 to 0.21 balanced accuracy on other skin conditions, while the gap between skin tones was 0.10 to 0.18. The tone groups were small, so that gap still needs study.","There is a practical side. Starting from models trained on skin images in general, about ten labeled examples for each group of conditions recovered most of the accuracy that could be recovered."]),
+          "Much attention goes to skin tone, with good reason. In our tests, the largest drop came from a change in the diseases themselves.",
+          ["A model trained on cancer-focused images fell from 0.62 to 0.21 balanced accuracy on other skin conditions. Three other models fell by 0.16 to 0.18. The gap between skin tones was 0.10 to 0.18, measured on small groups, so it still needs study.","There is a practical side. Starting from models trained on skin images in general, about ten labeled examples for each group of conditions recovered most of the accuracy that could be recovered."]),
 )
 
 def _guard():
@@ -323,7 +322,7 @@ RACE = ([
     ("probe!shield", "The attacker sends many messages to learn what is refused.", ""),
     ("probe>adapt2", "AI studies the refusals and writes new attacks, fast and cheap.", "bad"),
     ("adapt2>shield shield>target", "A changed attack passes the old checks.", "bad"),
-    ("target>watch watch>retest", "The defender sees it, and runs the same attack against its own system.", ""),
+    ("target>watch watch>retest retest>target", "The defender sees it, and runs the same attack against its own system.", ""),
     ("retest>harden harden>shield", "What was learned becomes a new rule.", "ok"),
     ("adapt2!shield", "The same attack is now stopped. Then the race starts again.", "ok"),
 ])
@@ -334,16 +333,16 @@ CODECITE = dict(
              ("Search", "system", [("bm", "Keyword search", "BM25"), ("emb", "Meaning search", "BGE embeddings")]),
              ("Expand and rank", "data", [("graph", "Code graph", "Neo4j"), ("rank", "Reranking", "cross-encoder"), ("pack", "Context packing", "within budget")]),
              ("Answer", "ai", [("llm", "Language model", "only from given code")]),
-             ("Check", "data", [("cite", "Citation check", "by program")]),
+             ("Check", "data", [("cite", "Citation check", "by program"), ("ans", "Checked answer", "with its sources")]),
          ],
          steps=[
              ("dev>bm dev>emb", "Two searches run on the same question. Each finds what the other misses.", ""),
              ("bm>graph emb>graph graph>rank", "The code graph adds related files that search alone would not return.", ""),
              ("rank>pack pack>llm", "The best pieces, with line numbers, go to the language model.", ""),
              ("llm!cite", "A citation that does not match real lines is stopped here.", "bad"),
-             ("llm>cite cite>dev", "An answer passes when the lines it cites match the retrieved code.", "ok"),
+             ("llm>cite cite>ans", "An answer passes when the lines it cites match the retrieved code.", "ok"),
          ],
-         decisions=["**Search by keyword and by meaning.** Each misses what the other finds.", "**Follow the imports.** The code graph brings in related files that neither search returns.", "**Check outside the model.** A model asked to check itself may simply agree."])
+         decisions=["**Search by keyword and by meaning.** That is two searches to run and tune, but accuracy was 92%, against 78% and 74% for either alone.", "**Follow the imports.** The code graph brings in related files that neither search returns.", "**Check outside the model.** A model asked to check itself may simply agree."])
 
 # stage, what happens, the question it raises, what I do there
 INSIDE = [
@@ -425,7 +424,7 @@ REPOS = [
 USEFUL_LEAD = "I am most useful when a technical choice has become a business problem, or is about to."
 # situation, what I do, evidence
 USEFUL = [
-    ("The AI demo works, and nobody dares to release it.", "I ask what happens when it is wrong, and who notices. Then I put limits outside the model, and test them the way an attacker would.", "[My PhD](research.html#limits) studies this. I have also built controls into an [AI presenter](projects.html#avatar) and citation checks into a [code assistant](research.html#codecite)."),
+    ("The AI demo works, and nobody dares to release it.", "I ask what happens when it is wrong, and who notices. Then I put limits outside the model, and test them the way an attacker would.", "[My PhD](research.html#limits) studies this. I also co-developed an [AI presenter](projects.html#avatar) with layered controls, and built citation checks into a [code assistant](research.html#codecite)."),
     ("On your busiest day, everyone arrives at once.", "I measure the traffic first and design so that most of it never reaches the core.", "[Live cricket](projects.html#streaming), designed for more than 10 million concurrent viewers, and an event-driven system for 2.8 million events an hour."),
     ("An audit is coming, and the system was not built for one.", "I look for the smallest part that has to touch sensitive data, and move the rest away from it.", "[A payment system](projects.html#payments) reviewed, redesigned and made ready for PCI-DSS."),
     ("Your AI agents work, but nobody can say what they cost or who checks them.", "I set tools, model, budget and limits for each agent, and name the points where a person must approve.", "I run more than 50 agents under written rules across industry and research work."),
@@ -437,8 +436,9 @@ WORK_TEXT = ["Much of my development and research work now goes through AI agent
 
 VALUE = [
     ("With direction", [
-        ("Direction", "person", [("think", "Think", "find the real problem"), ("design", "Design", "split the work, set rules"), ("check", "Check", "judge every result")]),
+        ("Direction", "person", [("think", "Think", "find the real problem"), ("design", "Design", "split the work, set rules")]),
         ("AI agents", "ai", [("a1", "Research agent", ""), ("a2", "Coding agent", ""), ("a3", "Testing agent", ""), ("a4", "Writing agent", "")]),
+        ("Judgment", "person", [("check", "Check", "judge every result")]),
         ("Result", "data", [("done", "Work you can trust", "")]),
     ], [
         ("think>design", "I find the real problem first, and decide what a good answer must look like.", ""),
@@ -468,7 +468,7 @@ STORY = [
     ("2025 to present", "Fractional CTO", "I am Chief Technology Advisor (Fractional CTO) at a technology firm that builds digital government and AI products for clients in several countries. I advise its chief executive, CTO and team leads. About 20 people in three countries work under my direction, 10 of them reporting to me. Much of our development now runs through AI coding agents, with rules and human review. I have also given more than 15 workshops for executives and engineers, with 94% satisfaction."),
     ("2024 to present", "PhD in AI safety, Auburn University, USA", "I study how to keep AI applications and agents within their limits, and how to test that they stay there. I hold the Presidential Graduate Research Fellowship and the Woltosz Fellowship. I also lead avatar technology development and, since September 2026, work as an AI security researcher in an internship."),
     ("2022 to 2024", "Senior cloud architect", "At a global software and cloud company I designed national platforms for [streaming](projects.html#streaming) and government, and met with chief executives to turn business problems into designs with a budget. Provisioning went from 4 hours to 12 minutes."),
-    ("2021 to 2022", "Payments and reliability", "At a leading fintech with tens of millions of users I led the [PCI-DSS readiness work](projects.html#payments) and the team behind its [fraud models](projects.html#fraud). Release cycles went from three weeks to five days."),
+    ("2021 to 2022", "Payments and reliability", "At a leading fintech I led the [PCI-DSS readiness work](projects.html#payments) and the team behind its [fraud models](projects.html#fraud). Release cycles went from three weeks to five days."),
     ("2019 to 2021", "Lead DevOps engineer", "For a US e-commerce agency I led five engineers and worked with teams in three countries. We made [releases faster and safer](projects.html#stores), and passed all 12 data privacy audit reviews."),
     ("2014 to 2020", "Teaching, and running a department", "I taught at two universities, the last five years as an assistant professor, and became head of department with 25 staff. I taught software engineering, machine learning and cybersecurity to more than 500 students, hired faculty, and founded the team that built the university's own systems."),
     ("2011 to 2014", "Software engineer", "I built prediction models for financial data and the Java services around them."),
@@ -479,7 +479,7 @@ EDUCATION = [
     ("MSc, Information System Security", "2024"),
     ("MSc (TE), Computer Science and IT", "2011"),
     ("BSc, Computer Science and Engineering", "2008"),
-    ("Certifications", "Cloud architecture and security, PCI-DSS implementation, ISO/IEC 27001 and ethical hacking. Some had an end date that has passed; [Credly](https://www.credly.com/users/jahidularafat) shows which."),
+    ("Certifications", "Earned in cloud architecture and security, PCI-DSS implementation, ISO/IEC 27001 and ethical hacking. Dates and current status are on [Credly](https://www.credly.com/users/jahidularafat)."),
 ]
 TALKS = [
     ("Opening keynote, 2026", "On leading people through AI, co-presented with a colleague and the AI presenter AUBRIA at an AI symposium in New York, USA."),
