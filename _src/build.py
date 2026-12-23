@@ -9,7 +9,7 @@ from content import (ABOUT_LEAD, CASES, CITY, CITY_DECISIONS, CITY_TEXT, CODECIT
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://jahidul-arafat.github.io/"
-PAGES = [("projects.html", "Work"), ("research.html", "Research"), ("advising.html", "Advising"), ("about.html", "About")]
+PAGES = [("projects.html", "Work"), ("advising.html", "Advising"), ("research.html", "Research"), ("about.html", "About")]
 # Earlier addresses that may stand in a resume: old page, new page
 MOVED = [("architecture.html", "projects.html"), ("experience.html", "about.html")]
 
@@ -66,7 +66,6 @@ def page(name, title, desc, topics, head=""):
 <head>
 <meta charset="utf-8">
 <title>{title}</title>
-<meta name="claude:search" content="Personal website of Jahidul Arafat, fractional CTO and AI safety researcher at Auburn University: work, architecture decisions, research and background.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{html.escape(desc)}">
 <meta property="og:title" content="{title}">
@@ -156,7 +155,7 @@ def eco():
     return tabs("Choose a measure", [
         ("Average", view(2, "Hidden packages for each package you choose, average project", x)),
         ("Typical project", view(1, "Hidden packages for each package you choose, middle project (median)", x)),
-        ("Worst case", view(3, "Hidden packages for each package you choose, largest project", x)),
+        ("Highest", view(3, "Hidden packages for each package you choose, highest ratio", x)),
         ("Total packages", view(6, "All packages in a project, average", x)),
     ])
 
@@ -231,21 +230,21 @@ LINKS = '<a href="mailto:jahidapon@gmail.com">jahidapon@gmail.com</a>' + "".join
 intro = "".join(f"<p>{t(p)}</p>" for p in INTRO)
 chosen = "".join(f'<li><h3><a href="{u}">{t(n)}</a></h3><p class="meta">{t(w)}</p><p>{t(d)}</p></li>' for n, w, d, u in SELECTED)
 page("index.html", "Jahidul Arafat, fractional CTO and AI safety researcher", TAGLINE,
-     f'<div class="intro"><img src="portrait.jpg" width="800" height="800" alt="Portrait of Jahidul Arafat"><div><h1>Jahidul Arafat</h1><p class="tag">{t(TAGLINE)}</p>{intro}<p class="more"><a href="advising.html">Where I am useful</a><a href="about.html">The longer story</a><a href="advising.html#contact">Contact</a></p></div></div><section class="selected"><h2>Selected work</h2><ul>{chosen}</ul></section>', LD)
+     f'<div class="intro"><img src="portrait.jpg" width="800" height="800" alt="Portrait of Jahidul Arafat"><div><h1>Jahidul Arafat</h1><p class="tag">{t(TAGLINE)}</p>{intro}<p class="more"><a href="advising.html">When to call me</a><a href="about.html">The longer story</a><a href="advising.html#contact">Contact</a></p></div></div><section class="selected"><h2>Selected work</h2><ul>{chosen}</ul></section>', LD)
 
 
-def decisions(items, title="What I would defend"):
+def decisions(items, title="Decisions and trade-offs"):
     return f"<div><h2>{title}</h2>{ul(items)}</div>"
 
 
 def case(c):
     if c["id"] == "impact":
-        return topic("impact", c["menu"], "AI in ordinary office work", IMPACT_TEXT[0], prose(IMPACT_TEXT[1:]) + impact(), source="Estimated means calculated from working hours. A cost without before and after values is given only as a change.")
+        return topic("impact", c["menu"], "AI in office work", IMPACT_TEXT[0], prose(IMPACT_TEXT[1:]) + impact(), source="Estimated means calculated from working hours. A cost without before and after values is given only as a change.")
     if c["id"] == "city":
-        return topic("city", c["menu"], "Let AI sort, and people decide", "A city hears about the same broken pipe forty times and about a dangerous one once. Reading everything in time is beyond any office.", prose(CITY_TEXT) + flow(*CITY, label="A general pattern. The proposal itself is not public.", side=decisions(CITY_DECISIONS)))
+        return topic("city", c["menu"], "AI for city services", "A city can hear about the same broken pipe forty times. Reading every report in time is more than most offices can do.", prose(CITY_TEXT) + flow(*CITY, label="A general pattern. The proposal itself is not public.", side=decisions(CITY_DECISIONS)))
     if c["id"] == "other":
-        return topic("other", c["menu"], "Other work", "Shorter answers, for work I cannot show in detail or that is still going on.", '<dl class="rows">' + "".join(f"<div><dt>{t(n)}<span class=meta>{y}</span></dt><dd>{t(d)}</dd></div>" for n, y, d in OTHER) + "</dl>")
-    return topic(c["id"], c["menu"], c["title"], c["sum"], prose(c["story"]) + flow(c["lanes"], c["steps"], c.get("label", "A general pattern of the design"), side=decisions(c["decisions"])), source=c["result"])
+        return topic("other", c["menu"], "Other work", "Work that I cannot show in detail, or that is still going on.", '<dl class="rows">' + "".join(f"<div><dt>{t(n)}<span class=meta>{y}</span></dt><dd>{t(d)}</dd></div>" for n, y, d in OTHER) + "</dl>")
+    return topic(c["id"], c["menu"], c["title"], c["sum"], (f'<p class="fact">{t(c["fact"])}</p>' if c.get("fact") else "") + prose(c["story"]) + flow(c["lanes"], c["steps"], c.get("label", "A general pattern of the design"), side=decisions(c["decisions"])), source=c["result"])
 
 
 page("projects.html", "Work | Jahidul Arafat", "Systems designed and led by Jahidul Arafat, told as a problem, a decision and what it cost.", [case(c) for c in CASES])
@@ -259,7 +258,7 @@ def study(key, menu, body, more="", label="Method and data", source=""):
 page("research.html", "Research | Jahidul Arafat", "Research questions of Jahidul Arafat: AI safety, checked citations, software supply chains, privacy and medical AI.", [
     study("limits", "Keeping AI on its task", tabs("Choose an attack", [(n, flow(l, st)) for n, l, st in GUARD])),
     study("race", "AI on both sides", flow(*RACE)),
-    study("inside", "Inside the model", tabs("Choose a view", [("Five stages", inside()), ("12 models on one server", flow(*QUANT)), ("Smaller numbers", shrink())]),
+    study("inside", "Cost and delay inside AI", tabs("Choose a view", [("Five stages", inside()), ("12 models on one server", flow(*QUANT)), ("Smaller numbers", shrink())]),
           "<p>12 models from the Qwen, Llama, Gemma, Mistral, Phi and gpt-oss families. Most were converted to FP8 and one to 4-bit AWQ, and all were served with vLLM. Memory shares are for the weights only and follow from the number of bits. Fine-tuning covers supervised training and PPO on existing models. Measured results are not shown, because the papers are in preparation.</p>", label="Models and tools"),
     study("codecite", "Answers with sources", tabs("Choose a view", [("How it works", flow(CODECITE["lanes"], CODECITE["steps"], "The design", side=decisions(CODECITE["decisions"]))), ("Why two searches", search()),
           ("Which models invent less", "<p>Six models answered the same questions. The ones that cited sources by themselves more often also invented less. Six models show a pattern, not a cause.</p>" + models())]),
@@ -271,24 +270,24 @@ page("research.html", "Research | Jahidul Arafat", "Research questions of Jahidu
           + table(["Ecosystem", "Median", "Mean", "Max", "Projects at 10x or more", "Direct packages", "All packages"], [(e[0], f"{e[1]:g}", f"{e[2]:g}", f"{e[3]:g}", f"{e[4]}%", f"{e[5]:g}", f"{e[6]:g}") for e in ECO]),
           source="Sole author. [Paper](https://arxiv.org/abs/2512.14739)."),
     study("privacy", "The cost of privacy", privacy(),
-          "<p>Bosch production line data: 1.18 million samples, 968 sensor features, five simulated sites. Privacy levels are ε = 100, 10, 1 and 0.1. Values are utility loss in percent.</p>"
+          "<p>A public production line dataset: 1.18 million samples, 968 sensor features, five simulated sites. Privacy levels are ε = 100, 10, 1 and 0.1. Values are utility loss in percent.</p>"
           + table(["Method", "ε = 100", "ε = 10", "ε = 1", "ε = 0.1"], [(n, *[f"{v}%" for v in vs]) for n, vs in PRIVACY[::-1] + PRIVACY_REST]), source="Sole author. [Paper](https://arxiv.org/abs/2512.15759)."),
     study("skin", "Medical AI", skin(),
           "<p>Known diseases: HAM10000 and ISIC 2019, eight classes. New diseases: SCIN, seven clinical groups. The gap between skin tones on DDI was 0.10 to 0.18, with 55 to 77 test images in each group.</p>"
           + table(["Model", "Known diseases", "New diseases", "Skin tone gap"], [(n, f"{a:.2f}", f"{b:.2f}", f"{g:.2f}") for n, a, b, g in SKIN]), source="Co-author. [Paper](https://arxiv.org/abs/2609.02111)."),
     topic("papers", "Papers", "Papers", f"Start with the first four. Recent papers are arXiv preprints. The full list, with more than 20 papers and 150 citations, is on [Google Scholar]({CONTACT[2][1]}).", papers()),
-    topic("code", "Code", "Code", "Five repositories worth your time. The rest are on [GitHub](https://github.com/jahidul-arafat).", '<ul class="repos">' + "".join(
+    topic("code", "Code", "Code", "A selection. The rest is on [GitHub](https://github.com/jahidul-arafat).", '<ul class="repos">' + "".join(
         f'<li><h2><a href="{l[0][1]}">{t(n)}</a></h2><p>{t(d)}</p><p class="meta">{" ".join(f"<a href={chr(34)}{u}{chr(34)}>{a}</a>" for a, u in l)}</p></li>' for n, d, l in REPOS) + "</ul>"),
 ])
 
-page("advising.html", "Advising | Jahidul Arafat", "When Jahidul Arafat is useful: AI that must be safe to release, peak load, audits, AI agents and cloud cost.", [
-    topic("useful", "Where I am useful", "Where I am useful", USEFUL_LEAD, '<dl class="rows wide">' + "".join(f"<div><dt>{t(a)}</dt><dd>{t(b)} <span class=meta>{t(c)}</span></dd></div>" for a, b, c in USEFUL) + "</dl>"),
+page("advising.html", "Advising | Jahidul Arafat", "When to call Jahidul Arafat: AI that must be safe to release, peak load, audits, AI agents and cloud cost.", [
+    topic("useful", "When to call me", "When to call me", USEFUL_LEAD, '<dl class="rows wide">' + "".join(f"<div><dt>{t(a)}</dt><dd>{t(b)} <span class=meta>{t(c)}</span></dd></div>" for a, b, c in USEFUL) + "</dl>"),
     topic("approach", "How I work with AI", "How I work with AI", WORK_LEAD, prose(WORK_TEXT) + tabs("Choose a way of working", [(n, flow(l, st, "Illustration", side=decisions(RULES, "Rules I keep"))) for n, l, st in VALUE])),
-    topic("contact", "Contact", "Contact", "Tell me what you are working on and what makes it hard. One paragraph is enough.", '<p class="mail"><a href="mailto:jahidapon@gmail.com">jahidapon@gmail.com</a></p>'),
+    topic("contact", "Contact", "Contact", "Tell me what you are working on and what makes it hard. One paragraph is enough.", f'<p class="mail"><a href="mailto:jahidapon@gmail.com">jahidapon@gmail.com</a></p><p class="src">Or write on <a href="{CONTACT[0][1]}">LinkedIn</a>.</p>'),
 ])
 
 page("about.html", "About | Jahidul Arafat", "The background of Jahidul Arafat: roles, education, talks and skills.", [
-    topic("story", "The longer story", "The longer story", ABOUT_LEAD, '<dl class="rows story">' + "".join(f"<div><dt>{y}</dt><dd><strong>{t(h)}</strong><p>{t(x)}</p></dd></div>" for y, h, x in STORY) + "</dl>", source=f"Names of employers and dates are on [LinkedIn]({CONTACT[0][1]})."),
+    topic("story", "The longer story", "The longer story", ABOUT_LEAD, '<dl class="rows story">' + "".join(f"<div><dt>{y}</dt><dd><strong>{t(h)}</strong><p>{t(x)}</p></dd></div>" for y, h, x in STORY) + "</dl>", source=f"The full history is on [LinkedIn]({CONTACT[0][1]})."),
     topic("education", "Education", "Education", "", rows(EDUCATION)),
     topic("talks", "Talks and service", "Talks and service", "", rows(TALKS)),
     topic("skills", "Skills", "Skills", "", rows(SKILLS)),

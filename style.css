@@ -47,6 +47,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 .intro .more{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:18px}
 .selected{margin-top:clamp(30px,5vh,52px)}
 .selected>h2{padding-bottom:9px;border-bottom:1px solid var(--edge)}
+.fact{font-size:20px;font-weight:600;line-height:1.35;color:var(--acc);margin:-10px 0 16px;text-wrap:balance}
 .prose{max-width:66ch;margin-bottom:22px}
 .prose p+p{margin-top:11px}
 .panel>p:not([class]){max-width:66ch;margin-bottom:14px}

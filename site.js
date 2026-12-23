@@ -140,10 +140,13 @@ if (list) {
     p.append(a);
     x.append(p);
   });
+  // Addresses from earlier versions of the site
+  const moved = { cities: 'city', map: 'impact', results: 'stores', quantization: 'inside', honest: 'codecite', questions: 'advising.html#useful', approach: 'advising.html#approach', contact: 'advising.html#contact', codecite: 'research.html#codecite', code: 'research.html#code' };
   const show = () => {
     if (location.hash === '#main') return;
     let id = '';
     try { id = decodeURIComponent(location.hash.slice(1)); } catch {}
+    if (id && !document.getElementById(id) && moved[id]) { location.replace(moved[id].includes('#') ? moved[id] : `#${moved[id]}`); return; }
     const target = id && document.getElementById(id);
     const i = Math.max(0, topics.indexOf(target && target.closest('.topic')));
     topics.forEach((x, k) => x.classList.toggle('on', k === i));
