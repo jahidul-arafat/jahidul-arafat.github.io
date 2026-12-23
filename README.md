@@ -8,4 +8,4 @@ Plain HTML and CSS with one small script for the figures, hosted on GitHub Pages
 python3 _src/build.py
 ```
 
-Font: Source Sans 3, SIL Open Font License (`fonts/LICENSE.txt`).
+Fonts: Source Sans 3 (`fonts/LICENSE.txt`) and Newsreader (`fonts/LICENSE-Newsreader.txt`), SIL Open Font License.

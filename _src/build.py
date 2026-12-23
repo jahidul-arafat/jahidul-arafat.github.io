@@ -1,4 +1,5 @@
 """Builds the site. Edit the text in content.py, then run: python3 _src/build.py"""
+import hashlib
 import html
 import re
 from pathlib import Path
@@ -32,6 +33,15 @@ def section(title, body, sid="", intro=""):
     return f'<section{sid}><div class="wrap split"><header><h2>{t(title)}</h2>{intro}</header><div>{body}</div></div></section>'
 
 
+# Runs before the first paint, so a visitor who chose the white look never sees the green one flash.
+EARLY = 'try{if(localStorage.getItem("look")==="white")document.documentElement.dataset.look="white"}catch{}'
+
+
+def version(name):
+    """Short content hash, so browsers fetch the style and script again when they change."""
+    return hashlib.sha1((ROOT / name).read_bytes()).hexdigest()[:8]
+
+
 def page(name, title, desc, body, head=""):
     nav = "".join(f'<a href="{f}"{" aria-current=page" if f == name else ""}>{n}</a>' for f, n in PAGES)
     links = "".join(f'<a href="{u}">{n}</a>' for n, u in CONTACT)
@@ -41,7 +51,7 @@ def page(name, title, desc, body, head=""):
 <head>
 <meta charset="utf-8">
 <title>{title}</title>
-<meta name="claude:search" content="Personal website of Jahidul Arafat, technology leader and AI safety researcher: experience, research papers, architecture designs, projects and credentials. Plain black and white layout with interactive figures.">
+<meta name="claude:search" content="Personal website of Jahidul Arafat, technology leader and AI safety researcher: experience, research papers, architecture designs, projects and credentials. Dark green layout with a white option and interactive figures.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{html.escape(desc)}">
 <meta property="og:title" content="{title}">
@@ -49,12 +59,13 @@ def page(name, title, desc, body, head=""):
 <meta property="og:type" content="website">
 <meta property="og:url" content="{canon}">
 <link rel="canonical" href="{canon}">
-<link rel="stylesheet" href="style.css">
-<script src="site.js" defer></script>
+<script>{EARLY}</script>
+<link rel="stylesheet" href="style.css?v={version("style.css")}">
+<script src="site.js?v={version("site.js")}" defer></script>
 {head}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="top"><div class="wrap"><a class="brand" href="index.html">Jahidul Arafat</a><button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main">{nav}</nav></div></div>
+<div class="top"><div class="wrap"><a class="brand" href="index.html">Jahidul Arafat</a><button class="look" type="button">White</button><button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main">{nav}</nav></div></div>
 <main id="main">
 {body}
 </main>

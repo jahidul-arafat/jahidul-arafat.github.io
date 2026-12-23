@@ -20,6 +20,20 @@ const picker = (label, names, onPick) => {
 const menu = document.querySelector('.menu');
 menu.onclick = () => menu.setAttribute('aria-expanded', menu.getAttribute('aria-expanded') !== 'true');
 
+// Green look, or white; the choice stays on this device
+const look = document.querySelector('.look'), root = document.documentElement;
+const label = () => {
+  const other = root.dataset.look === 'white' ? 'Green' : 'White';
+  look.textContent = other;
+  look.setAttribute('aria-label', `${other}: switch to the ${other.toLowerCase()} look`);
+};
+look.onclick = () => {
+  if (root.dataset.look === 'white') delete root.dataset.look; else root.dataset.look = 'white';
+  try { localStorage.setItem('look', root.dataset.look || 'green'); } catch {}
+  label();
+};
+label();
+
 // One panel at a time
 document.querySelectorAll('[data-tabs]').forEach(box => {
   const panels = [...box.querySelectorAll('.panel')];
