@@ -124,17 +124,6 @@ $$('[data-tabs]').forEach(box => {
   choose(0);
 });
 
-// Filter by area
-$$('[data-filter]').forEach(box => {
-  const names = box.dataset.filter.split('|');
-  const items = [...box.querySelectorAll('[data-areas]')];
-  const [row, choose] = picker('Filter', ['All', ...names], i => {
-    items.forEach(el => { el.hidden = i > 0 && !el.dataset.areas.split(', ').includes(names[i - 1]); });
-  });
-  box.before(row);
-  choose(0);
-});
-
 // ---- One topic at a time ----
 const list = document.querySelector('.list');
 if (list) {
@@ -156,7 +145,6 @@ if (list) {
     let id = '';
     try { id = decodeURIComponent(location.hash.slice(1)); } catch {}
     const target = id && document.getElementById(id);
-    if (target && target.matches('details')) target.open = true;
     const i = Math.max(0, topics.indexOf(target && target.closest('.topic')));
     topics.forEach((x, k) => x.classList.toggle('on', k === i));
     links.forEach((a, k) => { if (k === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });

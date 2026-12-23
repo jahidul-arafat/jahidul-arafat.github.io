@@ -4,12 +4,14 @@ import html
 import re
 from pathlib import Path
 
-from content import (ARCH, AREAS, CERTS, CITY, CITY_DATES, CONTACT, CUTS, EARLIER_PAPERS, ECO, EDUCATION, GUARD, IMPACT, INSIDE, INTRO, JOBS, MODELS,
-                     OTHER_CUTS, PAPERS, PRIVACY, PRIVACY_REST, PROJECTS, QUANT, QUESTIONS, RACE, REPOS, SEARCH, SELECTED, SKILLS, SKIN, TALKS, TEACHING, TEMPLATES, VALUE)
+from content import (ABOUT_LEAD, CASES, CITY, CITY_DECISIONS, CITY_TEXT, CODECITE, CONTACT, EARLIER_PAPERS, ECO, EDUCATION, GUARD, IMPACT, IMPACT_TEXT, INSIDE, INTRO, MODELS, OTHER,
+                     PAPERS, PRIVACY, PRIVACY_REST, QUANT, RACE, REPOS, RESEARCH, RULES, SEARCH, SELECTED, SKILLS, SKIN, STORY, TAGLINE, TALKS, USEFUL, USEFUL_LEAD, VALUE, WORK_LEAD, WORK_TEXT)
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://jahidul-arafat.github.io/"
-PAGES = [("projects.html", "Work"), ("architecture.html", "Architecture"), ("research.html", "Research"), ("experience.html", "Experience"), ("about.html", "About")]
+PAGES = [("projects.html", "Work"), ("research.html", "Research"), ("advising.html", "Advising"), ("about.html", "About")]
+# Earlier addresses that may stand in a resume: old page, new page
+MOVED = [("architecture.html", "projects.html"), ("experience.html", "about.html")]
 
 
 def t(s):
@@ -18,6 +20,10 @@ def t(s):
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"\b(e-\w+)", r'<span class="nb">\1</span>', s)
     return re.sub(r"\[(.+?)\]\((.+?)\)", r'<a href="\2">\1</a>', s)
+
+
+def prose(items):
+    return '<div class="prose">' + "".join(f"<p>{t(i)}</p>" for i in items) + "</div>"
 
 
 def ul(items):
@@ -34,12 +40,12 @@ def version(name):
     return hashlib.sha1((ROOT / name).read_bytes()).hexdigest()[:8]
 
 
-def topic(tid, menu, title, plain, body, more="", label="Method and data", source="", years=""):
+def topic(tid, menu, title, plain, body, more="", label="Method and data", source=""):
     """One entry in the list on the left. With JavaScript, only the chosen topic is shown; without it, all topics follow each other."""
     more = f"<details><summary>{label}</summary><div>{more}</div></details>" if more else ""
     source = f'<p class="src">{t(source)}</p>' if source else ""
     lead = f"<p>{t(plain)}</p>" if plain else ""
-    return dict(id=tid, menu=menu, years=years, html=f'<section class="topic" id="{tid}"><header><h1>{t(title)}</h1>{lead}</header>{body}{source}{more}</section>')
+    return dict(id=tid, menu=menu, html=f'<section class="topic" id="{tid}"><header><h1>{t(title)}</h1>{lead}</header>{body}{source}{more}</section>')
 
 
 BUILT = []
@@ -52,7 +58,7 @@ def page(name, title, desc, topics, head=""):
         body = f'<main id="main" class="wrap home">{topics}</main>'
     else:
         area = next(n for f, n in PAGES if f == name)
-        items = "".join(f'<a href="#{x["id"]}">{html.escape(x["menu"])}{f"<small>{x['years']}</small>" if x["years"] else ""}</a>' for x in topics)
+        items = "".join(f'<a href="#{x["id"]}">{html.escape(x["menu"])}</a>' for x in topics)
         body = f'<div class="wrap cols"><nav class="list" aria-label="{area}">{items}</nav>\n<main id="main">\n' + "\n".join(x["html"] for x in topics) + "\n</main></div>"
         BUILT.append(len(topics))
     out = f"""<!DOCTYPE html>
@@ -60,7 +66,7 @@ def page(name, title, desc, topics, head=""):
 <head>
 <meta charset="utf-8">
 <title>{title}</title>
-<meta name="claude:search" content="Personal website of Jahidul Arafat, Chief Technology Advisor (Fractional CTO) and AI safety researcher: selected work, architecture designs, research papers, experience and credentials.">
+<meta name="claude:search" content="Personal website of Jahidul Arafat, fractional CTO and AI safety researcher at Auburn University: work, architecture decisions, research and background.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{html.escape(desc)}">
 <meta property="og:title" content="{title}">
@@ -108,20 +114,6 @@ def bars(items, top, note="", unit=""):
     return (f'<p class="unit">{t(note)}</p>' if note else "") + f'<ul class="bars">{out}</ul>'
 
 
-def cuts():
-    a = [(n, w, b, c, f"{p}% less") for n, w, b, c, p in CUTS] + [(n, w, "", "", f"{v}% less") for n, w, v in OTHER_CUTS]
-    return table(["Work", "Where", "Before", "After", "Change"], a, "text figures")
-
-
-def slug(name):
-    return re.sub(r"[^a-z0-9]+", "-", name.split(",")[0].lower()).strip("-")
-
-
-def projects():
-    rows = "".join(f'<details name="project" id="{slug(n)}" data-areas="{areas}"><summary><b>{t(n)}</b><span>{t(role)}</span><span>{yrs}</span><span>{status}</span></summary><p>{t(text)}</p></details>' for n, role, yrs, status, areas, text in PROJECTS)
-    return f'<div class="projects" data-filter="{"|".join(AREAS)}">{rows}</div>'
-
-
 def flow(lanes, steps, label="Illustration, not live data", side=""):
     """Boxes in lanes with numbered steps below. site.js draws the lines and marks the path of the chosen step."""
     cols = ""
@@ -137,27 +129,14 @@ def flow_tabs(label, items):
     return tabs(label, [(n, flow(lanes, steps)) for n, lanes, steps in items])
 
 
-def timeline():
-    rows = "".join(f'<li><a href="#{j["id"]}"><span>{j["years"]}</span><strong>{t(j["org"])}</strong><span>{t(j["short_role"])}</span></a></li>' for j in JOBS)
-    return f'<ol class="career">{rows}</ol>'
-
-
 def impact():
-    body = []
-    for name, _, _, _, items in IMPACT:
-        for k, (m, a, b, ta, tb, change, basis) in enumerate(items):
-            body.append((f"**{name}**" if not k else "", m, "" if ta == "before" else ta, "" if tb == "after" else tb, change, basis))
-    what = "".join(f"<div><dt>{t(n)}</dt><dd>{t(w)} <span class=meta>{t(where)}. {t(tools)}.</span></dd></div>" for n, where, w, tools, _ in IMPACT)
-    return tabs("Choose a view", [("Before and after", table(["Area", "Measure", "Before", "After", "Change", "Basis"], body, "text figures")), ("What was built", f'<dl class="rows">{what}</dl>')])
-
-
-def city():
-    dates = "".join(f'<li{" class=done" if d else ""}><b>{a}</b><span>{b}</span></li>' for a, b, d in CITY_DATES)
-    return tabs("Choose a view", [("How it works", flow(*CITY, label="A general pattern; the proposal itself is not public")), ("Where the proposal stands", f'<ol class="dates">{dates}</ol>')])
+    body = [(f"**{name}**" if not k else "", *row) for name, _, items in IMPACT for k, row in enumerate(items)]
+    what = [(name, text) for name, text, _ in IMPACT]
+    return tabs("Choose a view", [("Before and after", table(["Area", "Measure", "Before", "After", "Change", "Basis"], body, "text figures")), ("What was built", rows(what))])
 
 
 def inside():
-    return table(["Stage", "What happens", "The question it raises", "What I do about it"], [(f"{n}", what, q, do) for n, what, q, do in INSIDE], "text prose")
+    return table(["Stage", "What happens", "The question it raises", "What I do about it"], [(f"{n}", what, q, do) for n, what, q, do in INSIDE], "text stages")
 
 
 def shrink():
@@ -166,10 +145,6 @@ def shrink():
         cells = "".join("<i></i>" for _ in range(bits))
         rows += f'<li><span class="bl">{name}<small>{note}</small></span><span class="bits">{cells}</span><span class="bt"><i style="width:{bits * 100 // 16}%"></i></span></li>'
     return f'<p class="unit">One number inside the model, and the GPU memory its weights need</p><ul class="shrink">{rows}</ul><p>Smaller numbers leave room for longer texts and more users on the same GPU. The price can be quality, so every model has to be tested again after shrinking.</p>'
-
-
-def questions():
-    return '<dl class="rows">' + "".join(f"<div><dt>{t(q)}</dt><dd>{t(a)} <span class=meta>{t('; '.join(f'{o}, {x}' for o, x in where))}.</span></dd></div>" for q, a, where in QUESTIONS) + "</dl>"
 
 
 def eco():
@@ -245,82 +220,90 @@ def papers():
     return tabs("Choose a field", [("Selected", top)] + groups)
 
 
-def job(j):
-    st = "".join(f"<div><dt>{t(b)}</dt><dd>{t(a)}</dd></div>" for a, b in j["stats"])
-    st = f'<dl class="stats">{st}</dl>' if st else ""
-    work = tabs("Choose a part", [(h, ul(b)) for h, b in j["work"]]) if len(j["work"]) > 1 else ul(j["work"][0][1])
-    roles = "".join(f"<li>{t(r)}</li>" for r in j["roles"])
-    head = f'<ul class="roles">{roles}</ul><p class="meta">{j["dates"]}. {t(j["place"])}.</p>'
-    return topic(j["id"], j["short"], j["org"], "", f'{head}<p class="scope">{t(j["scope"])}</p>{st}{work}', years=j["years"])
-
-
 def rows(items):
     return f'<dl class="rows">' + "".join(f"<div><dt>{t(a)}</dt><dd>{t(b)}</dd></div>" for a, b in items) + "</dl>"
 
 
 # ---- Pages ----
-LD = """<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jahidul Arafat","url":"%s","jobTitle":"Chief Technology Advisor (Fractional CTO)","worksFor":{"@type":"Organization","name":"Orange Business Development Ltd."},"affiliation":{"@type":"CollegeOrUniversity","name":"Auburn University"},"sameAs":[%s]}</script>
+LD = """<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jahidul Arafat","url":"%s","jobTitle":"Fractional CTO and AI safety researcher","affiliation":{"@type":"CollegeOrUniversity","name":"Auburn University"},"sameAs":[%s]}</script>
 """ % (SITE, ",".join(f'"{u}"' for _, u in CONTACT))
 LINKS = '<a href="mailto:jahidapon@gmail.com">jahidapon@gmail.com</a>' + "".join(f'<a href="{u}">{n}</a>' for n, u in CONTACT)
 intro = "".join(f"<p>{t(p)}</p>" for p in INTRO)
 chosen = "".join(f'<li><h3><a href="{u}">{t(n)}</a></h3><p class="meta">{t(w)}</p><p>{t(d)}</p></li>' for n, w, d, u in SELECTED)
-page("index.html", "Jahidul Arafat, technology leader and AI safety researcher", "Chief Technology Advisor (Fractional CTO) at Orange Business Development Ltd. and Presidential Graduate Research Fellow at Auburn University, USA. Architecture, AI and secure systems in production.",
-     f'<div class="intro"><img src="portrait.jpg" width="800" height="800" alt="Portrait of Jahidul Arafat"><div><h1>Jahidul Arafat</h1>{intro}<p class="more"><a href="about.html#questions">Questions leaders ask about AI and cloud</a><a href="about.html#contact">Contact</a></p></div></div><section class="selected"><h2>Selected work</h2><ul>{chosen}</ul></section>', LD)
+page("index.html", "Jahidul Arafat, fractional CTO and AI safety researcher", TAGLINE,
+     f'<div class="intro"><img src="portrait.jpg" width="800" height="800" alt="Portrait of Jahidul Arafat"><div><h1>Jahidul Arafat</h1><p class="tag">{t(TAGLINE)}</p>{intro}<p class="more"><a href="advising.html">Where I am useful</a><a href="about.html">The longer story</a><a href="advising.html#contact">Contact</a></p></div></div><section class="selected"><h2>Selected work</h2><ul>{chosen}</ul></section>', LD)
 
-OSS = [(g.replace("AI and knowledge systems", "AI").replace("Security and software supply chain", "Security").replace("Learning tools and engineering", "Learning tools"), '<ul class="repos">' + "".join(
-    f'<li><h2><a href="{l[0][1]}">{t(n)}</a></h2><p>{t(d)}</p><p class="meta">{" ".join(f"<a href={chr(34)}{u}{chr(34)}>{a}</a>" for a, u in l)}</p></li>' for n, d, l in items) + "</ul>") for g, items in REPOS]
-page("projects.html", "Work | Jahidul Arafat", "Major systems, results of AI adoption, delivery improvements and open source by Jahidul Arafat.", [
-    topic("map", "Major projects", "Major projects", "Systems I designed, led or contributed to. Open a row for details.", projects()),
-    topic("impact", "Results of AI adoption", "Results of AI adoption", "Five uses of AI in daily business, before and after. These are my own comparisons, from system logs, CRM reports, invoices and work times.", impact(),
-          source="Estimated means calculated from working hours. Where only a relative cost is given, the before and after columns are empty."),
-    topic("results", "Delivery improvements", "Delivery improvements", "The same work, before and after I changed how it was done.", cuts()),
-    topic("cities", "Cities Deliver proposal", "Cities Deliver: AI for public services", "I was lead AI solution architect for a proposal to this program, funded by The Rockefeller Foundation and OpenAI Foundation. Orange is the technical partner.", flow(*CITY, label="A general pattern. The proposal itself is not public.", side='<div><h2>Where it stands</h2>' + rows([(a, b) for a, b, _ in CITY_DATES]) + "</div>"),
-          source="The proposal has been submitted and is not an award. Dates are from the [program page](https://www.rockefellerfoundation.org/cities-deliver-ai-solutions-for-public-services/)."),
-    topic("code", "Open source", "Open source", "Code that you can read, run and reuse.", tabs("Choose a field", OSS)),
-])
 
-page("research.html", "Research | Jahidul Arafat", "Research by Jahidul Arafat on AI safety, language models, software supply chains and federated learning.", [
-    topic("limits", "AI safety", "Keeping AI applications within their limits", "My PhD work studies how to keep an AI application on its task while someone tries to push it off. Here are two common attacks, and the attacker who learns from each refusal.", tabs("Choose an attack", [(n, flow(l, st)) for n, l, st in GUARD]),
-          "<p>Attacks are studied in fixed and adaptive form, on open-weight models that I quantize and serve on a university GPU server. The figure explains the problem and shows no results, because the papers are still in preparation.</p>", label="Status of this research"),
-    topic("papers", "Publications", "Publications", f"Recent papers are arXiv preprints. The full list, with more than 20 papers and 150 citations, is on [Google Scholar]({CONTACT[2][1]}).", papers()),
-    topic("race", "Attack and defense", "AI on both sides of security", "Attackers and defenders both use AI now, and each move brings an answer.", flow(*RACE),
-          source="I did research on this subject for a proposal that a consortium of universities and AI organizations submitted to the U.S. National Science Foundation. It is not an award. Consortium sites: [Alabama AI](https://alabama-ai.org/) and [Alabama SI](https://alabama-si.org/)."),
-    topic("inside", "Model internals", "From model internals to production questions", "Most production questions about a language model trace back to one of five stages inside it.", inside(),
-          "<p>Tensor-level work in PyTorch covers logits, gradients and KV-cache memory. Fine-tuning covers supervised training and PPO on existing models.</p>", label="Tools"),
-    topic("quantization", "Quantizing 12 models", "Quantizing and serving 12 language models", "I quantized, served and tested 12 open-weight language models on one shared GPU server.", tabs("Choose a view", [("Pipeline", flow(*QUANT)), ("Memory", shrink())]),
-          "<p>12 models from the Qwen, Llama, Gemma, Mistral, Phi and gpt-oss families. Most were converted to FP8, one to 4-bit AWQ, and all were served with vLLM. Memory shares on this page are for the weights only and follow from the number of bits. Measured results are not shown, because the papers are still in preparation.</p>" + "<p>I have also written reference designs for training and serving on: " + ", ".join(f"{t(a[0].lower() + a[1:])} ({t(b)})" for a, b in TEMPLATES) + ".</p>", label="Models and tools"),
-    topic("codecite", "Verified code answers", "Hybrid search gives more reliable citations", "CodeCite answers questions about code and shows the exact lines. Searching by keyword and by meaning together gave correct citations 92% of the time.", search(),
+def decisions(items, title="What I would defend"):
+    return f"<div><h2>{title}</h2>{ul(items)}</div>"
+
+
+def case(c):
+    if c["id"] == "impact":
+        return topic("impact", c["menu"], "AI in ordinary office work", IMPACT_TEXT[0], prose(IMPACT_TEXT[1:]) + impact(), source="Estimated means calculated from working hours. A cost without before and after values is given only as a change.")
+    if c["id"] == "city":
+        return topic("city", c["menu"], "Let AI sort, and people decide", "A city hears about the same broken pipe forty times and about a dangerous one once. Reading everything in time is beyond any office.", prose(CITY_TEXT) + flow(*CITY, label="A general pattern. The proposal itself is not public.", side=decisions(CITY_DECISIONS)))
+    if c["id"] == "other":
+        return topic("other", c["menu"], "Other work", "Shorter answers, for work I cannot show in detail or that is still going on.", '<dl class="rows">' + "".join(f"<div><dt>{t(n)}<span class=meta>{y}</span></dt><dd>{t(d)}</dd></div>" for n, y, d in OTHER) + "</dl>")
+    return topic(c["id"], c["menu"], c["title"], c["sum"], prose(c["story"]) + flow(c["lanes"], c["steps"], c.get("label", "A general pattern of the design"), side=decisions(c["decisions"])), source=c["result"])
+
+
+page("projects.html", "Work | Jahidul Arafat", "Systems designed and led by Jahidul Arafat, told as a problem, a decision and what it cost.", [case(c) for c in CASES])
+
+
+def study(key, menu, body, more="", label="Method and data", source=""):
+    title, lead, text = RESEARCH[key]
+    return topic(key, menu, title, lead, prose(text) + body, more, label, source)
+
+
+page("research.html", "Research | Jahidul Arafat", "Research questions of Jahidul Arafat: AI safety, checked citations, software supply chains, privacy and medical AI.", [
+    study("limits", "Keeping AI on its task", tabs("Choose an attack", [(n, flow(l, st)) for n, l, st in GUARD])),
+    study("race", "AI on both sides", flow(*RACE)),
+    study("inside", "Inside the model", tabs("Choose a view", [("Five stages", inside()), ("12 models on one server", flow(*QUANT)), ("Smaller numbers", shrink())]),
+          "<p>12 models from the Qwen, Llama, Gemma, Mistral, Phi and gpt-oss families. Most were converted to FP8 and one to 4-bit AWQ, and all were served with vLLM. Memory shares are for the weights only and follow from the number of bits. Fine-tuning covers supervised training and PPO on existing models. Measured results are not shown, because the papers are in preparation.</p>", label="Models and tools"),
+    study("codecite", "Answers with sources", tabs("Choose a view", [("How it works", flow(CODECITE["lanes"], CODECITE["steps"], "The design", side=decisions(CODECITE["decisions"]))), ("Why two searches", search()),
+          ("Which models invent less", "<p>Six models answered the same questions. The ones that cited sources by themselves more often also invented less. Six models show a pattern, not a cause.</p>" + models())]),
           "<p>180 questions on 30 Python repositories. Hybrid retrieval weights: 0.45 BM25, 0.55 BGE embeddings. Adding a code graph raised complete cross-file answers from 58% to 82% (p &lt; 0.001).</p>"
-          + table(["Search", "Citation accuracy", "Precision", "Recall"], [(a, f"{b}%", f"{c}%", f"{d}%") for a, b, c, d in SEARCH]), source="Sole author. [arXiv:2512.12117](https://arxiv.org/abs/2512.12117), [code](https://github.com/jahidul-arafat/codecite), [design](architecture.html#codecite)"),
-    topic("honest", "Citation and invention", "Models that cited their source more often invented less", "Six language models answered the same questions. Those that cited sources more often also made up less.", models(),
-          "<p>Each point is one open-weight model, tested on the same 180 questions. Six models show a pattern, not proof of cause.</p>" + table(["Model", "Self-cited", "Invented content"], [(n, f"{c}%", f"{h}%") for n, c, h, _ in MODELS]), source="Same study. [arXiv:2512.12117](https://arxiv.org/abs/2512.12117)"),
-    topic("hidden", "Software dependencies", "Hidden dependencies in software", "Each package brings others with it. Across 500 projects in 10 ecosystems, a package chosen in Java's Maven brings in the most others on average. npm projects are slightly larger in total.", eco(),
-          "<p>500 open-source projects, 50 in each of 10 ecosystems. Amplification is transitive dependencies divided by direct ones. A few very large projects pull the Maven average (24.7) far above its median (4.0), so read both. 28% of Maven projects reach 10 times or more, against 12% for npm and none for Cargo or PyPI. Maven against npm: p = 1.85 × 10<sup>-6</sup>, Cliff's delta 0.494.</p>"
+          + table(["Search", "Citation accuracy", "Precision", "Recall"], [(a, f"{b}%", f"{c}%", f"{d}%") for a, b, c, d in SEARCH]) + table(["Model", "Self-cited", "Invented content"], [(n, f"{c}%", f"{h}%") for n, c, h, _ in MODELS]),
+          source="Sole author. [Paper](https://arxiv.org/abs/2512.12117) and [code](https://github.com/jahidul-arafat/codecite)."),
+    study("hidden", "Software you did not choose", eco(),
+          "<p>500 open-source projects, 50 in each of 10 ecosystems. Amplification is transitive dependencies divided by direct ones. The Maven average is 24.7 and its median 4.0. 28% of Maven projects reach 10 times or more, against 12% for npm and none for Cargo or PyPI. Maven against npm: p = 1.85 × 10<sup>-6</sup>, Cliff's delta 0.494.</p>"
           + table(["Ecosystem", "Median", "Mean", "Max", "Projects at 10x or more", "Direct packages", "All packages"], [(e[0], f"{e[1]:g}", f"{e[2]:g}", f"{e[3]:g}", f"{e[4]}%", f"{e[5]:g}", f"{e[6]:g}") for e in ECO]),
-          source="Sole author. [arXiv:2512.14739](https://arxiv.org/abs/2512.14739)."),
-    topic("privacy", "Federated learning", "Domain rules reduce the cost of privacy", "Hospitals or factories can train one model without sharing data, but stronger privacy costs accuracy. Adding expert rules cut that loss by about half or more.", privacy(),
-          "<p>Bosch production line data: 1.18 million samples, 968 sensor features. The five sites are simulated by splitting one public dataset, so a test on truly separate sites is still needed. Privacy levels are ε = 100, 10, 1 and 0.1. Values are utility loss in percent.</p>"
-          + table(["Method", "ε = 100", "ε = 10", "ε = 1", "ε = 0.1"], [(n, *[f"{v}%" for v in vs]) for n, vs in PRIVACY[::-1] + PRIVACY_REST]), source="Sole author. [arXiv:2512.15759](https://arxiv.org/abs/2512.15759)"),
-    topic("skin", "Medical AI", "Medical AI and diseases it has not seen", "A model trained only on skin cancer lost most of its accuracy on other skin diseases. Models trained on wider data lost less.", skin(),
-          "<p>Known diseases: HAM10000 and ISIC 2019, eight classes. New diseases: SCIN, seven clinical groups. The class counts differ, so compare the pattern and not the exact drop. The gap between skin tones on DDI was 0.10 to 0.18, with 55 to 77 test images in each group.</p>"
-          + table(["Model", "Known diseases", "New diseases", "Skin tone gap"], [(n, f"{a:.2f}", f"{b:.2f}", f"{g:.2f}") for n, a, b, g in SKIN]), source="Co-author. [arXiv:2609.02111](https://arxiv.org/abs/2609.02111)"),
+          source="Sole author. [Paper](https://arxiv.org/abs/2512.14739)."),
+    study("privacy", "The cost of privacy", privacy(),
+          "<p>Bosch production line data: 1.18 million samples, 968 sensor features, five simulated sites. Privacy levels are ε = 100, 10, 1 and 0.1. Values are utility loss in percent.</p>"
+          + table(["Method", "ε = 100", "ε = 10", "ε = 1", "ε = 0.1"], [(n, *[f"{v}%" for v in vs]) for n, vs in PRIVACY[::-1] + PRIVACY_REST]), source="Sole author. [Paper](https://arxiv.org/abs/2512.15759)."),
+    study("skin", "Medical AI", skin(),
+          "<p>Known diseases: HAM10000 and ISIC 2019, eight classes. New diseases: SCIN, seven clinical groups. The gap between skin tones on DDI was 0.10 to 0.18, with 55 to 77 test images in each group.</p>"
+          + table(["Model", "Known diseases", "New diseases", "Skin tone gap"], [(n, f"{a:.2f}", f"{b:.2f}", f"{g:.2f}") for n, a, b, g in SKIN]), source="Co-author. [Paper](https://arxiv.org/abs/2609.02111)."),
+    topic("papers", "Papers", "Papers", f"Start with the first four. Recent papers are arXiv preprints. The full list, with more than 20 papers and 150 citations, is on [Google Scholar]({CONTACT[2][1]}).", papers()),
+    topic("code", "Code", "Code", "Five repositories worth your time. The rest are on [GitHub](https://github.com/jahidul-arafat).", '<ul class="repos">' + "".join(
+        f'<li><h2><a href="{l[0][1]}">{t(n)}</a></h2><p>{t(d)}</p><p class="meta">{" ".join(f"<a href={chr(34)}{u}{chr(34)}>{a}</a>" for a, u in l)}</p></li>' for n, d, l in REPOS) + "</ul>"),
 ])
 
-page("architecture.html", "Architecture | Jahidul Arafat", "Architecture designs by Jahidul Arafat, with the decisions behind them: digital government, AI agents, live streaming, PCI-DSS payments, fraud detection and e-commerce.",
-     [topic(a["id"], a["menu"], a["title"], a["sum"], flow(a["lanes"], a["steps"], a.get("label", "A general pattern of the design"), side="<div><h2>Key decisions</h2>" + ul(a["decisions"]) + "</div>"), source=a["result"]) for a in ARCH])
+page("advising.html", "Advising | Jahidul Arafat", "When Jahidul Arafat is useful: AI that must be safe to release, peak load, audits, AI agents and cloud cost.", [
+    topic("useful", "Where I am useful", "Where I am useful", USEFUL_LEAD, '<dl class="rows wide">' + "".join(f"<div><dt>{t(a)}</dt><dd>{t(b)} <span class=meta>{t(c)}</span></dd></div>" for a, b, c in USEFUL) + "</dl>"),
+    topic("approach", "How I work with AI", "How I work with AI", WORK_LEAD, prose(WORK_TEXT) + tabs("Choose a way of working", [(n, flow(l, st, "Illustration", side=decisions(RULES, "Rules I keep"))) for n, l, st in VALUE])),
+    topic("contact", "Contact", "Contact", "Tell me what you are working on and what makes it hard. One paragraph is enough.", '<p class="mail"><a href="mailto:jahidapon@gmail.com">jahidapon@gmail.com</a></p>'),
+])
 
-page("experience.html", "Experience | Jahidul Arafat", "Work history of Jahidul Arafat: Orange Business Development, Auburn University, Oracle, bKash, Harris Web Works and university leadership.",
-     [topic("career", "Overview", "Experience", "Leading people and building systems since 2011.", timeline())] + [job(j) for j in JOBS])
-
-page("about.html", "About | Jahidul Arafat", "How Jahidul Arafat works, with education, fellowships, skills, talks and certifications.", [
-    topic("approach", "How I work with AI", "How I work with AI", "AI is fast and confident, whether it is right or wrong. The value of a leader is in what surrounds it: a clear problem, a sound design, firm rules and an honest check.", tabs("Choose a way of working", [(n, flow(l, st, "Illustration")) for n, l, st in VALUE]),
-          source="Today I set the rules for more than 50 AI agents across Orange and my research: tools, model choice, token cost and the points where a person must review."),
-    topic("questions", "Questions leaders ask", "Questions leaders ask about AI and cloud", "Short answers, and where I have done the work.", questions()),
-    topic("education", "Education", "Education and fellowships", "", rows(EDUCATION)),
-    topic("skills", "Skills", "Skills", "", rows(SKILLS)),
+page("about.html", "About | Jahidul Arafat", "The background of Jahidul Arafat: roles, education, talks and skills.", [
+    topic("story", "The longer story", "The longer story", ABOUT_LEAD, '<dl class="rows story">' + "".join(f"<div><dt>{y}</dt><dd><strong>{t(h)}</strong><p>{t(x)}</p></dd></div>" for y, h, x in STORY) + "</dl>", source=f"Names of employers and dates are on [LinkedIn]({CONTACT[0][1]})."),
+    topic("education", "Education", "Education", "", rows(EDUCATION)),
     topic("talks", "Talks and service", "Talks and service", "", rows(TALKS)),
-    topic("teaching", "Teaching", "Teaching", "", rows(TEACHING)),
-    topic("certifications", "Certifications", "Certifications", "A range of years means the certificate had an end date. More are on [Credly](https://www.credly.com/users/jahidularafat).", rows(CERTS)),
-    topic("contact", "Contact", "Contact", "Write to me about technology leadership, architecture review or the safe use of AI in your organization.", f'<p class="mail"><a href="mailto:jahidapon@gmail.com">jahidapon@gmail.com</a></p>'),
+    topic("skills", "Skills", "Skills", "", rows(SKILLS)),
 ])
+
+for old, new in MOVED:
+    (ROOT / old).write_text(f"""<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Jahidul Arafat</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{SITE}{new}">
+<script>location.replace("{new}" + location.hash)</script>
+<meta http-equiv="refresh" content="1;url={new}">
+<p>This page has moved to <a href="{new}">{new}</a>.</p>
+</html>
+""")
 print("built", len(PAGES) + 1, "pages,", sum(BUILT), "topics")
