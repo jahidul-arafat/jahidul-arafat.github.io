@@ -16,7 +16,7 @@ CONTACT = [
 TAGLINE = "I design systems that hold up on their busiest day, and study how to keep AI on its task when someone tries to push it off."
 
 INTRO = [
-    "I am a **fractional CTO** and a **PhD student in AI safety** at Auburn University, USA, where I hold the [Presidential Graduate Research Fellowship](presidential-fellowship.jpg). I advise a chief executive, a CTO and their team leads, and direct about 20 people in three countries. I also researched the AI arms race for a proposal submitted to the U.S. National Science Foundation.",
+    "I am a **fractional CTO** and a **PhD researcher in AI safety** at Auburn University, USA, where I hold the [Presidential Graduate Research Fellowship](presidential-fellowship.jpg). I advise a chief executive, a CTO and their team leads, and direct about 20 people in three countries. I also researched the AI arms race for a proposal submitted to the U.S. National Science Foundation.",
     "AI now drafts much of the code and the text. My work is the judgment around it: choosing the right problem, setting the limits, directing the agents, and deciding when an answer is good enough to act on.",
     "I am most useful when an AI product works in the demo but is not safe to release, when a system must survive its busiest day, or when an audit is coming.",
 ]
@@ -203,7 +203,7 @@ IMPACT = [
     ("Finance", "Invoices are read, checked and matched to the accounts.", [("Error rate", "7%", "1%", "86% fewer errors", "Measured"), ("Processing cost", "", "", "77% lower", "Measured")]),
     ("Company knowledge", "An assistant answers staff from the company's own documents.", [("Time to find an answer", "20 minutes", "30 seconds", "40 times faster", "Measured")]),
     ("Internal tasks", "A system of agents delegates work, carries it out and watches the result.", [("Monthly running cost", "", "", "60% lower", "Estimated")]),
-    ("Training videos", "An AI avatar presents them. Made with a student team at Auburn.", [("Cost per video", "", "", "80% lower", "Measured"), ("Time to produce one", "3 days", "4 hours", "", "Measured")]),
+    ("Training videos", "An AI avatar presents them. Made with a team at Auburn.", [("Cost per video", "", "", "80% lower", "Measured"), ("Time to produce one", "3 days", "4 hours", "", "Measured")]),
 ]
 
 CITY_TEXT = [
@@ -233,7 +233,7 @@ OTHER = [
     ("AI for a US real estate platform", "2025 to present, live", "I am its AI architect, and managed the development team."),
     ("A national e-services platform", "2026, in progress", "I wrote the initial technical design, presented it to government and funders, and lead the AI design."),
     ("Retail intelligence for the UK", "2025 to present, in build", "I lead the design of the system and its recommendation engine."),
-    ("A secure orchestrator for AI agents", "2026, in design", "I lead this design in an AI security research internship at Auburn University."),
+    ("A secure orchestrator for AI agents", "2026, in design", "I lead this design as an AI Security Researcher at Auburn University."),
 ]
 
 # ---- Research: a question, what we found, and what the finding does not show ----
@@ -475,7 +475,7 @@ ABOUT_LEAD = "I have built software, taught it, designed it for millions of user
 # years, heading, text
 STORY = [
     ("2025 to present", "Fractional CTO", "I am Chief Technology Advisor (Fractional CTO) at a technology firm that builds digital government and AI products for clients in several countries. I advise its chief executive, CTO and team leads. About 20 people in three countries work under my direction, 10 of them reporting to me. Much of our development now runs through AI coding agents, with rules and human review. I have also given more than 15 workshops for executives and engineers, with 94% satisfaction."),
-    ("2024 to present", "PhD in AI safety, Auburn University, USA", "I study how to keep AI applications and agents within their limits, and how to test that they stay there. I hold the [Presidential Graduate Research Fellowship](presidential-fellowship.jpg) and the Woltosz Fellowship. I also lead avatar technology development and, since September 2026, work as an AI security researcher in an internship."),
+    ("2024 to present", "PhD in AI safety, Auburn University, USA", "I study how to keep AI applications and agents within their limits, and how to test that they stay there. I hold the [Presidential Graduate Research Fellowship](presidential-fellowship.jpg) and the Woltosz Fellowship. I also lead avatar technology development and, since September 2026, work as an AI Security Researcher."),
     ("2022 to 2024", "Senior cloud architect", "At a global software and cloud company I designed national platforms for [streaming](projects.html#streaming) and government, and met with chief executives to turn business problems into designs with a budget. Provisioning went from 4 hours to 12 minutes."),
     ("2021 to 2022", "Payments and reliability", "At a leading fintech I led the [PCI-DSS readiness work](projects.html#payments) and the team behind its [fraud models](projects.html#fraud). Release cycles went from three weeks to five days."),
     ("2019 to 2021", "Lead DevOps engineer", "For a US e-commerce agency I led five engineers and worked with teams in three countries. We made [releases faster and safer](projects.html#stores), and passed all 12 data privacy audit reviews."),
