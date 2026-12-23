@@ -180,67 +180,221 @@ TALKS = [
     ("Workshops", "15+ executive and technical workshops for governments and industry, on digital services, digital identity, cloud and AI."),
 ]
 
+# Flow figures. Lane: (name, kind, [(id, label, small label)]). Kinds set the color: person, ai, system, data, attack.
+# Step: (paths, caption, tone). "a>b" sends data from a to b, "a!b" is stopped before b. Tone: "", "bad" or "ok".
+VALUE = [
+    ("With me in charge", [
+        ("Me", "person", [("think", "Think", "find the real problem"), ("design", "Design", "split the work, set rules"), ("check", "Check", "judge every result")]),
+        ("AI agents", "ai", [("a1", "Research agent", ""), ("a2", "Coding agent", ""), ("a3", "Testing agent", ""), ("a4", "Writing agent", "")]),
+        ("Result", "data", [("done", "Work you can trust", "")]),
+    ], [
+        ("think>design", "**Think.** I find the real problem first, and decide what a good answer must look like.", ""),
+        ("design>a1 design>a2 design>a3 design>a4", "**Design.** I split the work with AI and give each agent its rules: tools, model, budget and limits.", ""),
+        ("a1>check a3>check a4>check", "**Direct.** The agents work side by side and bring the work back to me.", ""),
+        ("a2>check", "**Doubt.** One result looks right, but it is wrong. AI is confident either way.", "bad"),
+        ("check>a2", "**Correct.** I send it back with the reason, and the rule is improved for next time.", ""),
+        ("a2>check check>done", "**Approve.** Only checked work goes out.", "ok"),
+    ]),
+    ("AI on its own", [
+        ("Request", "person", [("ask", "A vague request", "no goal, no rules")]),
+        ("AI agents", "ai", [("b1", "Research agent", ""), ("b2", "Coding agent", ""), ("b3", "Testing agent", ""), ("b4", "Writing agent", "")]),
+        ("Result", "attack", [("out", "Work nobody checked", "")]),
+    ], [
+        ("ask>b1 ask>b2 ask>b3 ask>b4", "The agents start at once, and each one guesses what was meant.", ""),
+        ("b1>out b3>out b4>out", "They finish fast, and everything looks good.", ""),
+        ("b2>out", "The one wrong result goes out with the rest, because nobody was asked to doubt it.", "bad"),
+    ]),
+]
+
 ARCH = [
-    dict(id="codecite", title="AI answers that cite the source",
-         sum="CodeCite, a system for asking questions about a codebase and checking every answer against the code.",
-         layers=[
-             ("Question", [("Developer question", "about one or more repositories")]),
-             ("Search", [("Keyword search", "BM25"), ("Meaning search", "BGE embeddings")], "both searches run on the same question"),
-             ("Expand and rank", [("Code graph", "follows imports in Neo4j"), ("Reranking", "cross-encoder scores"), ("Context packing", "diverse, within budget")], "candidate code"),
-             ("Answer", [("Language model", "answers from the given code only")], "selected code with line numbers"),
-             ("Check", [("Citation check", "each citation must match real lines")], "draft answer with citations"),
+    dict(id="government", menu="Digital government platform", title="Ask citizens once, then reuse the answer",
+         sum="A digital government interoperability platform. It joins separate government registries, and each registry keeps its own data.",
+         lanes=[
+             ("Channels", "person", [("portal", "Citizen portal", "web and mobile"), ("staff", "Staff portal", "review and decide")]),
+             ("Trust", "system", [("sso", "Single sign-on", "who is asking"), ("consent", "Consent", "what they allow"), ("sign", "eSignature", "sign and verify")]),
+             ("Gateway", "system", [("gate", "API gateway", "the only way in")]),
+             ("Services", "ai", [("once", "Once-only engine", "reuse what is known"), ("case", "Case management", "tasks and decisions"), ("rules", "Rules and fees", "kept outside code")]),
+             ("Integration", "system", [("adapt", "Registry adapters", "one for each registry"), ("bus", "Event bus", "with safe retries")]),
+             ("Registries", "data", [("civil", "Civil", ""), ("biz", "Business", ""), ("tax", "Tax", ""), ("land", "Land", "")]),
          ],
-         problem="Language models can give confident answers about code and point to files or lines that do not exist.",
-         decisions=["Combine keyword and meaning search, because each misses what the other finds.", "Use the import graph to bring in related files that search alone would not return.", "Check citations by program, outside the model."],
-         result="Sole author of the paper and system. 92% citation accuracy over 180 queries on 30 Python repositories, tested with 6 language models. [Paper](https://arxiv.org/abs/2512.12117) and [code](https://github.com/jahidul-arafat/codecite)."),
-    dict(id="agents", title="A team of AI agents with fixed ways of working",
-         sum="A multi-agent system in which the way agents cooperate is chosen, named and logged.",
-         layers=[
-             ("Request", [("User interface", "web or API")]),
-             ("Coordination", [("Agent manager", "creates agents and assigns work"), ("Pattern choice", "picks how agents cooperate")], "task"),
-             ("Five patterns", [("Sequential", "one after another"), ("Parallel", "at the same time"), ("Hierarchical", "a lead agent delegates"), ("Consensus", "agents must agree"), ("Specialist review", "an expert checks")], "plan"),
-             ("Knowledge", [("Vector search", "documents"), ("SQL databases", "PostgreSQL and MySQL"), ("Cache", "Redis, several levels")], "questions for data"),
-             ("Reply", [("Validation", "check before the user sees it"), ("Metrics", "speed and use")], "combined answer"),
+         steps=[
+             ("portal>sso portal>consent", "A citizen starts a service, signs in once and says which data may be used.", ""),
+             ("sso>gate consent>gate gate>once", "The request passes one guarded entry and reaches the once-only engine.", ""),
+             ("once>adapt adapt>civil adapt>tax", "The engine asks a registry only for what is still missing.", ""),
+             ("civil>adapt tax>adapt adapt>once", "The answers come back. The registries stay the owners of their data.", "ok"),
+             ("once>gate gate>portal", "The citizen sees a form that is already filled in, and only confirms it.", "ok"),
+             ("rules>case case>staff", "Rules prepare the case, and a government officer makes the decision.", ""),
+             ("case>bus bus>biz bus>land", "The change is sent on. If a registry is offline, the message waits and is tried again.", ""),
          ],
-         problem="Agents that talk freely are hard to predict, test and pay for. Different tasks also need different kinds of cooperation.",
+         decisions=["One adapter for each registry, so one can change or go offline without breaking the rest.", "Registries keep ownership. The platform holds reusable copies with an end date, never a new master record.", "Stronger proof of identity only when the risk is higher, such as signing."],
+         result="Generalized from my own architecture work. It shows a design, not measured results."),
+    dict(id="agents", menu="A team of AI agents", title="A team of AI agents with fixed ways of working",
+         sum="Agents that talk freely are hard to predict, test and pay for. Here, the way they cooperate is chosen, named and logged.",
+         lanes=[
+             ("Request", "person", [("user", "User", "web or API")]),
+             ("Coordination", "system", [("mgr", "Agent manager", "creates and assigns"), ("pick", "Pattern choice", "how to cooperate")]),
+             ("Five patterns", "ai", [("seq", "Sequential", "one after another"), ("par", "Parallel", "at the same time"), ("hier", "Hierarchical", "a lead delegates"), ("cons", "Consensus", "all must agree"), ("spec", "Specialist review", "an expert checks")]),
+             ("Knowledge", "data", [("vec", "Vector search", "documents"), ("sql", "SQL databases", "PostgreSQL, MySQL"), ("cache", "Cache", "Redis")]),
+             ("Reply", "system", [("val", "Validation", "before the user sees it")]),
+         ],
+         steps=[
+             ("user>mgr mgr>pick", "A task comes in. The manager looks at what kind of cooperation it needs.", ""),
+             ("pick>par pick>spec", "Two patterns fit this task: work in parallel, then an expert review.", ""),
+             ("par>vec par>sql par>cache", "The agents reach documents and databases through one shared way.", ""),
+             ("vec>par sql>par cache>par par>spec", "They bring the facts together, and the expert checks them.", ""),
+             ("spec>val val>user", "The combined answer is validated before the user sees it.", "ok"),
+         ],
          decisions=["Offer five fixed patterns in place of open conversation.", "Give agents one shared way to reach documents and databases.", "Validate the combined answer before it reaches the user."],
          result="Personal project, designed and built hands-on. [Code](https://gitlab.com/jza0145/autogen_multiagent_hybrid_datasource)."),
-    dict(id="streaming", title="Live streaming for a national audience",
-         sum="A cloud platform for live sport, where most viewers arrive within minutes of each other.",
-         layers=[
-             ("Viewers", [("Mobile apps", ""), ("Web", ""), ("Connected TV", "")]),
-             ("Edge", [("Content delivery network", "serves most video requests"), ("Protection", "web firewall and rate limits")], "video and API requests"),
-             ("Entry", [("Load balancer", "spreads traffic"), ("API gateway", "routing and access checks")], "only requests the edge cannot serve"),
-             ("Services", [("Playback", "sessions and entitlement"), ("Catalogue", "matches and schedules"), ("Accounts", "sign-in and profile"), ("Autoscaling", "capacity grows with demand")], "checked requests"),
-             ("Data", [("Cache", "short expiry, planned eviction"), ("Database cluster", "highly available"), ("Event stream", "live viewing analytics")], "reads go to the cache first"),
+    dict(id="codecite", menu="AI answers that cite the source", title="AI answers that cite the source",
+         sum="Language models can point to files or lines that do not exist. CodeCite checks every answer against the real code.",
+         lanes=[
+             ("Question", "person", [("dev", "Developer", "asks about the code")]),
+             ("Search", "system", [("bm", "Keyword search", "BM25"), ("emb", "Meaning search", "BGE embeddings")]),
+             ("Expand and rank", "data", [("graph", "Code graph", "Neo4j"), ("rank", "Reranking", "cross-encoder"), ("pack", "Context packing", "within budget")]),
+             ("Answer", "ai", [("llm", "Language model", "only from given code")]),
+             ("Check", "data", [("cite", "Citation check", "by program")]),
          ],
-         problem="A big match brings a sudden peak, and a failure during play cannot be repaired later. Capacity has to be ready before the audience arrives.",
+         steps=[
+             ("dev>bm dev>emb", "Two searches run on the same question. Each finds what the other misses.", ""),
+             ("bm>graph emb>graph graph>rank", "The code graph adds related files that search alone would not return.", ""),
+             ("rank>pack pack>llm", "The best pieces, with line numbers, go to the language model.", ""),
+             ("llm!cite", "A citation that does not match real lines is stopped here.", "bad"),
+             ("llm>cite cite>dev", "Only an answer whose sources check out reaches the developer.", "ok"),
+         ],
+         decisions=["Combine keyword and meaning search, because each misses what the other finds.", "Use the import graph to bring in related files that search alone would not return.", "Check citations by program, outside the model."],
+         result="Sole author of the paper and system. 92% citation accuracy over 180 queries on 30 Python repositories, tested with 6 language models. [Paper](https://arxiv.org/abs/2512.12117) and [code](https://github.com/jahidul-arafat/codecite)."),
+    dict(id="podcast", menu="AI agents in a live conversation", title="AI agents that help during a live conversation",
+         sum="PodCast Buddy listens to a podcast as it happens and helps the host ask better questions.",
+         lanes=[
+             ("Live talk", "person", [("guest", "Guest", ""), ("host", "Host", "stays in charge")]),
+             ("Listen", "system", [("live", "Live audio", "in real time")]),
+             ("Agents", "ai", [("prof", "Profile agent", "who is the guest?"), ("ask2", "Question agent", "what to ask next"), ("sum", "Summary agent", "what was learned")]),
+             ("After", "data", [("ins", "Insights", "at the end")]),
+         ],
+         steps=[
+             ("guest>live host>live", "The agents follow the conversation in real time.", ""),
+             ("live>prof live>ask2 prof>ask2", "One agent studies the guest's profile, another follows the topic.", ""),
+             ("ask2>host", "The host gets follow-up and lead questions, and decides which to use.", "ok"),
+             ("live>sum sum>ins", "When the talk ends, the main insights are ready.", "ok"),
+         ],
+         decisions=["Several small agents, each with one job.", "Suggestions go to the host only, so a person always speaks."],
+         result="Designed at Orange BD with the team, on OpenAI models. Live, rated 4.5 out of 5 by customers."),
+    dict(id="avatar", menu="A talking AI avatar", title="A talking avatar that knows its limits",
+         sum="AUBRIA, Auburn's AI presenter, listens, thinks, speaks and moves its face in real time.",
+         lanes=[
+             ("Audience", "person", [("ppl", "Visitor", "asks out loud")]),
+             ("Think", "ai", [("conv", "Conversational AI", "finds the answer")]),
+             ("Protect", "data", [("ctrl", "Layered controls", "stop private information")]),
+             ("Speak", "system", [("voice", "Voice synthesis", ""), ("lip", "Lip sync", "sound and mouth match"), ("face", "Face pipeline", "several identities")]),
+             ("Stage", "person", [("aub", "AUBRIA answers", "live")]),
+         ],
+         steps=[
+             ("ppl>conv", "A visitor asks a question out loud.", ""),
+             ("conv!ctrl", "An answer that would leak private information is stopped.", "bad"),
+             ("conv>ctrl ctrl>voice", "A safe answer passes and becomes speech.", ""),
+             ("voice>lip lip>face", "The mouth and the face follow the sound.", ""),
+             ("face>aub", "The avatar answers on stage, in real time.", "ok"),
+         ],
+         decisions=["Several layers of control, so one mistake does not leak information.", "Open and proprietary models together, each where it fits best."],
+         result="Co-developed at Auburn University, USA. AUBRIA co-presented a conference opening keynote in New York, USA, in 2026. [Meet AUBRIA](https://aubria.ai/)."),
+    dict(id="streaming", menu="Live streaming for a nation", title="Live streaming for a national audience",
+         sum="A big match brings most viewers within minutes, and a failure during play cannot be repaired later.",
+         lanes=[
+             ("Viewers", "person", [("mob", "Mobile apps", ""), ("web", "Web", ""), ("tv", "Connected TV", "")]),
+             ("Edge", "system", [("cdn", "Content delivery", "serves most video"), ("waf", "Protection", "firewall, rate limits")]),
+             ("Entry", "system", [("lb", "API gateway", "spreads and checks")]),
+             ("Services", "ai", [("play", "Playback", "who may watch"), ("cat", "Catalogue", "matches, schedules"), ("scale", "Autoscaling", "grows with demand")]),
+             ("Data", "data", [("ch", "Cache", "answers first"), ("db", "Database cluster", "highly available"), ("ev", "Event stream", "live analytics")]),
+         ],
+         steps=[
+             ("mob>cdn web>cdn tv>cdn", "The match starts and everyone arrives at once.", ""),
+             ("cdn>mob cdn>web cdn>tv", "The edge serves the video from nearby, so most requests end here.", "ok"),
+             ("mob>waf waf>lb lb>play", "Only sign-in and playback rights go further, and harmful traffic is filtered.", ""),
+             ("play>ch ch>db", "Services ask the cache first. The database sees very little.", ""),
+             ("scale>play scale>cat play>ev", "Capacity grows with demand, and analytics runs on its own stream.", "ok"),
+         ],
          decisions=["Start from workload and traffic analysis, and size for the peak.", "Let the edge serve video, so the core only handles sign-in, playback rights and catalogue.", "Run services in containers with automatic scaling.", "Keep analytics on its own event stream, away from playback."],
          result="Designed at Oracle, from analysis to go-live, with streaming providers in Singapore. Design capacity: 10M+ concurrent users and 99.9% availability."),
-    dict(id="payments", title="Card payments inside a small security boundary",
-         sum="A cloud pattern for payment services that must meet the PCI-DSS card security standard.",
-         layers=[
-             ("Outside", [("Customer app", ""), ("Card networks", "Visa, Mastercard, American Express")]),
-             ("Public zone", [("Web firewall", "filters traffic"), ("Load balancer", "encrypted connections only")], "encrypted traffic"),
-             ("Application zone", [("Payment service", "validates in several steps"), ("Wallet connector", "moves the balance")], "accepted requests"),
-             ("Card data zone", [("Card processing", "smallest possible service"), ("Encrypted store", "keys kept separately")], "only the calls that need card data"),
-             ("Evidence", [("Access log", "who touched what"), ("Monitoring", "alerts and review")], "records from every zone"),
+    dict(id="payments", menu="Card payments, PCI-DSS", title="Card payments inside a small security boundary",
+         sum="Any system that touches card data falls under strict PCI-DSS rules. A small boundary keeps the rest of the platform out of them.",
+         lanes=[
+             ("Outside", "person", [("app", "Customer app", ""), ("net", "Card networks", "Visa, Mastercard, Amex")]),
+             ("Public zone", "system", [("fw", "Web firewall", "filters traffic"), ("plb", "Load balancer", "encrypted only")]),
+             ("Application zone", "ai", [("pay", "Payment service", "validates in steps"), ("wal", "Wallet connector", "moves the balance")]),
+             ("Card data zone", "attack", [("card", "Card processing", "smallest service"), ("vault", "Encrypted store", "keys kept apart")]),
+             ("Evidence", "data", [("log", "Access log", "who touched what"), ("mon", "Monitoring", "alerts and review")]),
          ],
-         problem="Any system that touches card data falls under strict rules. If the boundary is loose, the whole platform has to meet them.",
+         steps=[
+             ("app>fw fw>plb", "A payment arrives, encrypted, and passes the firewall.", ""),
+             ("plb>pay pay>wal", "The payment service checks it in several steps before money moves.", ""),
+             ("pay>card card>vault", "Only this one call may enter the card data zone.", ""),
+             ("card>net net>card", "The card network approves the payment.", "ok"),
+             ("card>log pay>log log>mon", "Every zone writes down who touched what, ready for the audit.", ""),
+         ],
          decisions=["Separate card data into its own zone, reached by very few services.", "Validate each transaction in several steps before money moves.", "Collect access records from all zones, so an audit has its evidence."],
          result="At bKash, my team and I reviewed the payment system from architecture to source code, re-architected it for PCI-DSS in the cloud and on-premises, and released it. Shown here as a general pattern."),
-    dict(id="stores", title="Online stores that stay up in several regions",
-         sum="A release and hosting design for large e-commerce sites with customers in several regions.",
-         layers=[
-             ("Change", [("Git", "code and settings"), ("CI pipeline", "build, test, compliance checks"), ("Image registry", "approved builds")]),
-             ("Release", [("GitOps controller", "regions follow Git"), ("Canary release", "a small share of users first")], "approved version"),
-             ("Region A and region B", [("Container platform", "same setup, defined in code"), ("Service mesh", "traffic control between services"), ("Store application", "Magento")], "same version in both regions"),
-             ("Data", [("Cache", "Redis with automatic failover"), ("Database", "copies in each region")], "reads and writes"),
+    dict(id="fraud", menu="Fraud detection that keeps learning", title="Fraud detection that keeps learning",
+         sum="Fraud changes every week. A model that is trained once gets old, so the learning has to run by itself.",
+         lanes=[
+             ("Payments", "person", [("tx", "Payment", "one of many")]),
+             ("Detect", "ai", [("mod", "Fraud model", "gives a risk score")]),
+             ("Decide", "system", [("pass", "Goes through", "low risk"), ("hold", "Held for review", "high risk")]),
+             ("Learn", "data", [("lab", "Reviewed cases", "what was really fraud"), ("train", "Automated retraining", "with new cases"), ("test", "Test", "better than the old one?")]),
          ],
-         problem="Releases took hours and carried risk, and stores in several regions had to stay online while they changed.",
+         steps=[
+             ("tx>mod mod>pass", "A normal payment gets a low score and goes through.", "ok"),
+             ("tx>mod mod>hold", "A strange one gets a high score and waits for review.", "bad"),
+             ("hold>lab lab>train", "Each reviewed case becomes a lesson.", ""),
+             ("train>test test>mod", "The new model replaces the old one only if it tests better.", "ok"),
+         ],
+         decisions=["Retrain by pipeline, not by hand.", "Test before release, so learning cannot make the model worse."],
+         result="I led the machine learning team at bKash that built fraud detection models with a 92% detection rate, and the automated retraining behind them. Shown here as a general pattern."),
+    dict(id="stores", menu="Online stores in several regions", title="Online stores that stay up in several regions",
+         sum="Releases took hours and carried risk, and the stores had to stay online while they changed.",
+         lanes=[
+             ("Change", "person", [("git", "Git", "code and settings")]),
+             ("Build", "system", [("ci", "CI pipeline", "build, test, compliance"), ("img", "Image registry", "approved builds")]),
+             ("Release", "ai", [("ops", "GitOps controller", "regions follow Git"), ("can", "Canary release", "a few users first")]),
+             ("Regions", "system", [("ra", "Region A", "containers, Magento"), ("rb", "Region B", "same setup")]),
+             ("Data", "data", [("red", "Cache", "automatic failover"), ("dbs", "Database", "copy in each region")]),
+         ],
+         steps=[
+             ("git>ci ci>img", "A change is built, tested and checked for privacy rules.", ""),
+             ("img>ops ops>can can>ra", "A small share of users gets it first.", ""),
+             ("ops>ra ops>rb", "If all is well, every region follows. The setup is the same code.", "ok"),
+             ("ra>red ra>dbs rb>red rb>dbs", "Each region has its own copy of the data, so either one can take over.", ""),
+         ],
          decisions=["Keep every setting in Git, so each environment can be rebuilt.", "Release to a small share of traffic first.", "Build regions from the same code, so either one can take over.", "Run privacy and compliance checks in the pipeline."],
          result="Led at Harris Web Works. Deployment time fell from 2 hours to 15 minutes, production incidents by 71% and infrastructure cost by 25%, with 99.99% uptime."),
 ]
+
+# AI work with before and after figures: (tab, where, what, tools, [(measure, before, after, before text, after text, change, basis)])
+IMPACT = [
+    ("Sales", "Orange BD", "Leads are qualified and followed up by AI, with a personal message for each.", "OpenAI API, HubSpot, Make",
+     [("Conversion rate", 8, 19, "8%", "19%", "more than doubled", "Measured"), ("Cost to win a customer", 100, 60, "before", "after", "40% lower", "Measured")]),
+    ("Finance", "Orange BD", "Invoices are read, checked and matched to the accounts automatically.", "Google Document AI, Gemini, Python",
+     [("Error rate", 7, 1, "7%", "1%", "86% fewer errors", "Measured"), ("Processing cost", 100, 23, "before", "after", "77% lower", "Measured")]),
+    ("Company knowledge", "Orange BD", "An AI assistant answers staff questions from the company's own documents.", "OpenAI, Pinecone, LangChain",
+     [("Time to find information", 1200, 30, "20 minutes", "30 seconds", "40 times faster", "Measured")]),
+    ("Agent operations", "Orange BD", "A system of agents delegates internal tasks, carries them out and watches the results.", "LangGraph, Claude, n8n",
+     [("Monthly operating cost", 100, 40, "before", "after", "60% lower", "Estimated")]),
+    ("Avatar video", "Thinking Automata, the student team behind AUBRIA", "Training and marketing videos are made with an AI avatar.", "HeyGen, ElevenLabs",
+     [("Cost per video", 100, 20, "before", "after", "80% lower", "Measured"), ("Production time", 72, 4, "3 days", "4 hours", "from days to hours", "Measured")]),
+]
+
+FAMILIES = ["Qwen", "Llama", "Gemma", "Mistral", "Phi", "gpt-oss"]
+QUANT = ([
+    ("Six families", "ai", [(f.lower().replace("-", ""), f, "") for f in FAMILIES]),
+    ("Shrink", "system", [("fp8", "FP8", "8 bits per number"), ("awq", "4-bit AWQ", "4 bits per number")]),
+    ("Serve", "person", [("vllm", "vLLM", "one shared GPU")]),
+    ("Measure", "data", [("bench", "Benchmark", "same tests for all"), ("cmp", "Compare", "FP8 against 16-bit")]),
+], [
+    (" ".join(f.lower().replace("-", "") + ">fp8" for f in FAMILIES), "Twelve open-weight models from six families. Most are shrunk to 8 bits per number.", ""),
+    ("awq", "The strongest compression uses 4 bits. AWQ protects the numbers that matter most.", ""),
+    ("fp8>vllm awq>vllm", "The shrunk models take turns on one shared GPU.", ""),
+    ("vllm>bench vllm>cmp", "Each one runs the same tests, so the cost of shrinking can be seen.", "ok"),
+])
 
 TEMPLATES = [
     ("Managed pipelines", "Amazon SageMaker"), ("Container clusters", "managed containers on AWS"), ("Batch high-performance computing", "AWS Batch"), ("Large data processing", "Amazon EMR with Spark"),
@@ -332,22 +486,45 @@ PROJECTS = [
     ("Multi-region online stores", "2019 to 2021", "Done", "Cloud, Lead role", "Led cloud hosting and releases for US online stores, with 99.99% uptime. [See the design](architecture.html#stores)."),
 ]
 
-# lane: 0 residents, 1 AI, 2 city staff
-CITY_LANES = ["Residents", "AI", "City staff"]
-CITY_STEPS = [
-    (0, "Report", "A resident describes a problem in everyday language, by text, voice or photo."),
-    (1, "Sort", "AI reads the report, finds the type and place, and groups repeats. This is the work that people cannot do fast enough by hand."),
-    (2, "Decide", "A city officer checks the suggestion and decides. AI proposes and never approves."),
-    (2, "Act", "The right crew goes to the right place first."),
-    (0, "Reply", "The resident hears what was done. Trust grows, and the next report is better."),
-]
+CITY = ([
+    ("Residents", "person", [("res", "Resident", "text, voice or photo")]),
+    ("AI", "ai", [("sort", "Sort", "type and place"), ("grp", "Group", "find repeats"), ("sug", "Suggest", "what to do first")]),
+    ("City staff", "data", [("dec", "Officer decides", "AI never approves"), ("crew", "Crew acts", "")]),
+], [
+    ("res>sort", "**Report.** A resident describes a problem in everyday language.", ""),
+    ("sort>grp grp>sug", "**Sort.** AI finds the type and place, and groups repeats. People cannot do this fast enough by hand.", ""),
+    ("sug>dec", "**Decide.** A city officer checks the suggestion and decides. AI proposes and never approves.", ""),
+    ("dec>crew", "**Act.** The right crew goes to the right place first.", "ok"),
+    ("crew>res", "**Reply.** The resident hears what was done. Trust grows, and the next report is better.", "ok"),
+])
 CITY_DATES = [("Oct 2026", "Call opened", 1), ("Nov 2026", "First round closed; proposal submitted", 1), ("Jan 2027", "Interviews", 0), ("Mar 2027", "Second round due", 0), ("Apr 2027", "Decision", 0)]
 
-GUARD_NODES = ["Message", "Input check", "Model and its rules", "Output check", "Answer"]
-ATTACKS = [
-    ("Prompt injection", [0, 1], "Hidden instructions arrive inside a message or a document, and the model may obey them as if its owner wrote them."),
-    ("Jailbreak", [2], "The attacker uses role-play or tricks to talk the model out of its own rules."),
-    ("Adaptive attacker", [1, 2, 3], "The attacker studies each refusal and tries again, so a defense that only passed a fixed test can still fail."),
+def _guard():
+    return [("Sender", "attack", [("msg", "Message", "or a document")]),
+            ("Before", "system", [("inp", "Input check", "")]),
+            ("Model", "ai", [("llmx", "Language model", "with its rules")]),
+            ("After", "system", [("outp", "Output check", "")]),
+            ("Reader", "person", [("ans", "Answer", "")])]
+
+
+GUARD = [
+    ("Prompt injection", _guard(), [
+        ("msg>inp", "A normal document arrives. Inside it, someone has hidden an instruction.", "bad"),
+        ("inp>llmx", "The check sees ordinary text and lets it pass.", "bad"),
+        ("llmx>outp", "The model may obey the hidden words as if its owner wrote them.", "bad"),
+        ("outp!ans", "A second check, outside the model, is the last chance to stop it.", ""),
+    ]),
+    ("Jailbreak", _guard(), [
+        ("msg>inp inp>llmx", "The attacker uses role-play or tricks. Nothing in the words looks forbidden.", "bad"),
+        ("llmx>outp", "The model is talked out of its own rules.", "bad"),
+        ("outp!ans", "Rules inside the model are not enough. The limit has to stand outside it.", ""),
+    ]),
+    ("Adaptive attacker", _guard(), [
+        ("msg!inp", "The first try is refused.", ""),
+        ("inp>msg", "The attacker studies the refusal and learns from it.", "bad"),
+        ("msg>inp inp>llmx llmx>outp", "The next try is shaped to pass the checks it has seen.", "bad"),
+        ("outp>ans", "A defense that only passed a fixed test can still fail. So I test with attackers that learn.", "bad"),
+    ]),
 ]
 
 # ecosystem, median, mean, max, share of projects at 10x or more, mean direct, mean total (arXiv:2512.14739, 50 projects each)
@@ -364,14 +541,19 @@ PRIVACY_REST = [("SCAFFOLD", [1.4, 6.2, 14.8, 31.2]), ("FedAdam", [1.6, 7.1, 16.
 # model, balanced accuracy in-domain, on SCIN, skin tone gap (arXiv:2609.02111)
 SKIN = [("Trained on skin cancer only", 0.62, 0.21, 0.14), ("DermLIP", 0.52, 0.36, 0.14), ("MONET", 0.52, 0.34, 0.10), ("DINOv3", 0.47, 0.31, 0.18)]
 
-RACE_LANES = ["Attacker", "Defender"]
-RACE_STEPS = [
-    (0, "Probe", "The attacker sends many messages to learn what the AI system refuses and what it lets through."),
-    (1, "Block", "The defender adds checks before and after the model, and limits what it may do."),
-    (0, "Adapt", "The attacker studies the refusals and changes the attack. AI makes this fast and cheap."),
-    (1, "Retest", "The defender runs the new attacks against its own system before others do."),
-    (1, "Harden", "What was learned goes into the rules, the model and the monitoring. Then the race starts again."),
-]
+RACE = ([
+    ("Attacker, with AI", "attack", [("probe", "Probe", "find the limits"), ("adapt2", "Adapt", "change the attack")]),
+    ("Defense", "system", [("shield", "Checks", "before and after the model"), ("harden", "Harden", "better rules")]),
+    ("AI system", "ai", [("target", "The AI at work", "")]),
+    ("Defender, with AI", "data", [("watch", "Watch", "see what got through"), ("retest", "Retest", "attack ourselves first")]),
+], [
+    ("probe!shield", "**Probe.** The attacker sends many messages to learn what is refused.", ""),
+    ("probe>adapt2", "**Adapt.** AI studies the refusals and writes new attacks, fast and cheap.", "bad"),
+    ("adapt2>shield shield>target", "**Slip through.** A changed attack passes the old checks.", "bad"),
+    ("target>watch watch>retest", "**Learn.** The defender sees it, and runs the same attack against its own system.", ""),
+    ("retest>harden harden>shield", "**Harden.** What was learned becomes a new rule.", "ok"),
+    ("adapt2!shield", "The same attack is now stopped. Then the race starts again.", "ok"),
+])
 
 # step, plain explanation, production question, what I do there
 INSIDE = [
