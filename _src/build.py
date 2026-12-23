@@ -4,7 +4,7 @@ import html
 import re
 from pathlib import Path
 
-from content import (ABOUT_LEAD, CASES, CITY, CITY_DECISIONS, CITY_TEXT, CODECITE, CONTACT, EARLIER_PAPERS, ECO, EDUCATION, GUARD, IMPACT, IMPACT_TEXT, INSIDE, INTRO, MODELS, OTHER,
+from content import (ABOUT_LEAD, CASES, CITY, CITY_DECISIONS, CITY_TEXT, CODECITE, CONTACT, FELLOWSHIP, OUTSIDE, OUTSIDE_LEAD, EARLIER_PAPERS, ECO, EDUCATION, GUARD, IMPACT, IMPACT_TEXT, INSIDE, INTRO, MODELS, OTHER,
                      PAPERS, PRIVACY, PRIVACY_REST, QUANT, RACE, REPOS, RESEARCH, RULES, SEARCH, SELECTED, SKILLS, SKIN, STORY, TAGLINE, TALKS, USEFUL, USEFUL_LEAD, VALUE, WORK_LEAD, WORK_TEXT)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -230,7 +230,7 @@ LINKS = '<a href="mailto:jahidapon@gmail.com">jahidapon@gmail.com</a>' + "".join
 intro = "".join(f"<p>{t(p)}</p>" for p in INTRO)
 chosen = "".join(f'<li><h3><a href="{u}">{t(n)}</a></h3><p class="meta">{t(w)}</p><p>{t(d)}</p></li>' for n, w, d, u in SELECTED)
 page("index.html", "Jahidul Arafat, fractional CTO and AI safety researcher", TAGLINE,
-     f'<div class="intro"><div class="side"><img src="portrait.jpg" width="800" height="800" alt="Portrait of Jahidul Arafat"><a href="presidential-fellowship.jpg"><img src="presidential-fellowship-small.jpg" width="680" height="527" alt="Certificate, opens full screen:"> <span>Presidential Graduate Research Fellowship</span></a></div><div><h1>Jahidul Arafat</h1><p class="tag">{t(TAGLINE)}</p>{intro}<p class="more"><a href="advising.html">When to call me</a><a href="about.html">The longer story</a><a href="advising.html#contact">Contact</a></p></div></div><section class="selected"><h2>Selected work</h2><ul>{chosen}</ul></section>', LD)
+     f'<div class="intro"><div class="side"><img src="portrait.jpg" width="800" height="800" alt="Portrait of Jahidul Arafat"><a href="presidential-fellowship.jpg"><img src="presidential-fellowship-small.jpg" width="680" height="527" alt="Certificate, opens full screen:"> <span>Presidential Graduate Research Fellowship</span></a><p>{t(FELLOWSHIP)}</p></div><div><h1>Jahidul Arafat</h1><p class="tag">{t(TAGLINE)}</p>{intro}<p class="more"><a href="advising.html">When to call me</a><a href="about.html">The longer story</a><a href="advising.html#contact">Contact</a></p></div></div><section class="selected"><h2>Selected work</h2><ul>{chosen}</ul></section>', LD)
 
 
 def decisions(items, title="Decisions and trade-offs"):
@@ -283,6 +283,7 @@ page("research.html", "Research | Jahidul Arafat", "Research questions of Jahidu
 page("advising.html", "Advising | Jahidul Arafat", "When to call Jahidul Arafat: AI that must be safe to release, peak load, audits, AI agents and cloud cost.", [
     topic("useful", "When to call me", "When to call me", USEFUL_LEAD, '<dl class="rows wide">' + "".join(f"<div><dt>{t(a)}</dt><dd>{t(b)} <span class=meta>{t(c)}</span></dd></div>" for a, b, c in USEFUL) + "</dl>"),
     topic("approach", "How I work with AI", "How I work with AI", WORK_LEAD, prose(WORK_TEXT) + tabs("Choose a way of working", [(n, flow(l, st, "Illustration", side=decisions(RULES, "Rules I keep"))) for n, l, st in VALUE])),
+    topic("outside", "Testing an AI assistant", "Does your AI assistant stay within its job?", OUTSIDE_LEAD, prose(OUTSIDE)),
     topic("contact", "Contact", "Contact", "Tell me what you are working on and what makes it hard. One paragraph is enough.", f'<p class="mail"><a href="mailto:jahidapon@gmail.com">jahidapon@gmail.com</a></p><p class="src">Or write on <a href="{CONTACT[0][1]}">LinkedIn</a>.</p>'),
 ])
 

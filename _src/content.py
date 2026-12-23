@@ -421,6 +421,15 @@ REPOS = [
 ]
 
 # ---- Advising ----
+FELLOWSHIP = "An honor that Auburn University gives to a select number of new doctoral students, nominated by the dean of their college, for exemplary scholarship and innovation."
+
+OUTSIDE_LEAD = "Safety filters check whether a request is harmful. They may not check whether it belongs to the assistant's job."
+OUTSIDE = [
+    "A request can be polite, legal and harmless, and still be one that your assistant was never meant to answer. Each such answer is given in your company's name.",
+    "So I test assistants from the outside, as a customer would, with no access to the code or the settings. I document the evidence for each answer, so that a finding can be checked and not only believed.",
+    "If the assistant leaves its job, [the limit belongs outside the model](research.html#limits), and it has to be tested again after every change.",
+]
+
 USEFUL_LEAD = "I am most useful when a technical choice has become a business problem, or is about to."
 # situation, what I do, evidence
 USEFUL = [
