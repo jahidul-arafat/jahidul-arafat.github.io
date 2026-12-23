@@ -18,7 +18,7 @@ const picker = (label, names, onPick) => {
 
 // Light, or the dark green look. The choice stays in this browser.
 const root = document.documentElement, look = document.querySelector('.look');
-const showLook = () => { look.textContent = root.dataset.look === 'dark' ? 'Light' : 'Dark'; };
+const showLook = () => { look.textContent = root.dataset.look === 'dark' ? 'Light theme' : 'Dark theme'; };
 look.hidden = false;
 look.onclick = () => {
   if (root.dataset.look === 'dark') delete root.dataset.look; else root.dataset.look = 'dark';
@@ -29,7 +29,7 @@ showLook();
 
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const phone = matchMedia('(max-width:640px)');
+const phone = matchMedia('(max-width:1199px)');
 
 // ---- Architecture figures ----
 const NS = 'http://www.w3.org/2000/svg';
@@ -152,14 +152,20 @@ if (list) {
     x.append(p);
   });
   const show = () => {
-    const target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (location.hash === '#main') return;
+    let id = '';
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch {}
+    const target = id && document.getElementById(id);
+    if (target && target.matches('details')) target.open = true;
     const i = Math.max(0, topics.indexOf(target && target.closest('.topic')));
     topics.forEach((x, k) => x.classList.toggle('on', k === i));
     links.forEach((a, k) => { if (k === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     select.selectedIndex = i;
+    document.title = `${names[i]} | Jahidul Arafat`;
     scrollTo(0, 0);
   };
   addEventListener('hashchange', show);
+  topics[0].classList.add('on');
   show();
 }
 
@@ -183,3 +189,8 @@ document.querySelectorAll('[data-v]').forEach(el => {
   el.addEventListener('blur', hide);
 });
 addEventListener('scroll', hide, { passive: true });
+
+// On paper every closed part is open, and the figure lines are drawn for the width of the page
+let closed = [];
+addEventListener('beforeprint', () => { closed = $$('details:not([open])'); closed.forEach(d => { d.removeAttribute('name'); d.open = true; }); });
+addEventListener('afterprint', () => { closed.forEach(d => { d.open = false; }); });

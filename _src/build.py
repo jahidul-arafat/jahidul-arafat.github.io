@@ -16,6 +16,7 @@ def t(s):
     """Escape text, then apply **bold** and [label](url)."""
     s = html.escape(s, quote=False)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"\b(e-\w+)", r'<span class="nb">\1</span>', s)
     return re.sub(r"\[(.+?)\]\((.+?)\)", r'<a href="\2">\1</a>', s)
 
 
@@ -75,7 +76,7 @@ def page(name, title, desc, topics, head=""):
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap"><a class="brand" href="index.html">Jahidul Arafat</a><nav aria-label="Main">{nav}</nav></div></header>
 {body}
-<footer><div class="wrap"><p class="links">{LINKS}</p><button class="look" type="button" hidden>Dark</button></div></footer>
+<footer><div class="wrap"><p class="links">{LINKS}</p><button class="look" type="button" hidden>Dark theme</button></div></footer>
 </body>
 </html>
 """
@@ -112,8 +113,12 @@ def cuts():
     return table(["Work", "Where", "Before", "After", "Change"], a, "text figures")
 
 
+def slug(name):
+    return re.sub(r"[^a-z0-9]+", "-", name.split(",")[0].lower()).strip("-")
+
+
 def projects():
-    rows = "".join(f'<details name="project" data-areas="{areas}"><summary><b>{t(n)}</b><span>{t(role)}</span><span>{yrs}</span><span>{status}</span></summary><p>{t(text)}</p></details>' for n, role, yrs, status, areas, text in PROJECTS)
+    rows = "".join(f'<details name="project" id="{slug(n)}" data-areas="{areas}"><summary><b>{t(n)}</b><span>{t(role)}</span><span>{yrs}</span><span>{status}</span></summary><p>{t(text)}</p></details>' for n, role, yrs, status, areas, text in PROJECTS)
     return f'<div class="projects" data-filter="{"|".join(AREAS)}">{rows}</div>'
 
 
@@ -141,7 +146,7 @@ def impact():
     body = []
     for name, _, _, _, items in IMPACT:
         for k, (m, a, b, ta, tb, change, basis) in enumerate(items):
-            body.append((f"**{name}**" if not k else "", m, "100%" if ta == "before" else ta, f"{b}%" if tb == "after" else tb, change, basis))
+            body.append((f"**{name}**" if not k else "", m, "" if ta == "before" else ta, "" if tb == "after" else tb, change, basis))
     what = "".join(f"<div><dt>{t(n)}</dt><dd>{t(w)} <span class=meta>{t(where)}. {t(tools)}.</span></dd></div>" for n, where, w, tools, _ in IMPACT)
     return tabs("Choose a view", [("Before and after", table(["Area", "Measure", "Before", "After", "Change", "Basis"], body, "text figures")), ("What was built", f'<dl class="rows">{what}</dl>')])
 
@@ -211,7 +216,7 @@ def privacy():
         lines += f'<polyline class="{cls}" points="{" ".join(f"{x},{100 - Y(v):.2f}" for x, v in zip(X, vs))}"/>'
         for x, v, e in zip(X, vs, ("very light", "light", "strong", "very strong")):
             dots += f'<span class="dot {cls}" {tip(f"{v}% lost", f"{n}, {e} privacy")} style="left:{x}%;bottom:{Y(v):.2f}%"></span>'
-    lab = '<em class="lab" style="left:34%;bottom:62%">Standard method</em><em class="lab b" style="right:0;bottom:3%">With domain rules</em>'
+    lab = '<em class="lab" style="right:37%;bottom:57%">Standard method</em><em class="lab b" style="right:3%;bottom:4%">With domain rules</em>'
     svg = f'<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{lines}</svg>'
     return frame(list(zip(X, ("Very light", "Light", "Strong", "Very strong"))), [(Y(v), f"{v}%") for v in (0, 10, 20, 30, 40, 50)], "Privacy protection", "Accuracy lost to privacy protection", svg + lab + dots)
 
@@ -236,7 +241,8 @@ def paper(p):
 
 def papers():
     groups = [(SHORT[g], f'<ol class="papers">' + "".join(paper(p) for h, p in ALL if h == g) + "</ol>") for g in SHORT]
-    return tabs("Choose a field", groups)
+    top = '<ol class="papers">' + "".join(paper(p) for _, p in ALL if p.get("top")) + "</ol>"
+    return tabs("Choose a field", [("Selected", top)] + groups)
 
 
 def job(j):
@@ -259,14 +265,14 @@ LINKS = '<a href="mailto:jahidapon@gmail.com">jahidapon@gmail.com</a>' + "".join
 intro = "".join(f"<p>{t(p)}</p>" for p in INTRO)
 chosen = "".join(f'<li><h3><a href="{u}">{t(n)}</a></h3><p class="meta">{t(w)}</p><p>{t(d)}</p></li>' for n, w, d, u in SELECTED)
 page("index.html", "Jahidul Arafat, technology leader and AI safety researcher", "Chief Technology Advisor (Fractional CTO) at Orange Business Development Ltd. and Presidential Graduate Research Fellow at Auburn University, USA. Architecture, AI and secure systems in production.",
-     f'<div class="intro"><img src="portrait.jpg" width="800" height="800" alt="Portrait of Jahidul Arafat"><div><h1>Jahidul Arafat</h1>{intro}</div></div><section class="selected"><h2>Selected work</h2><ul>{chosen}</ul></section>', LD)
+     f'<div class="intro"><img src="portrait.jpg" width="800" height="800" alt="Portrait of Jahidul Arafat"><div><h1>Jahidul Arafat</h1>{intro}<p class="more"><a href="about.html#questions">Questions leaders ask about AI and cloud</a><a href="about.html#contact">Contact</a></p></div></div><section class="selected"><h2>Selected work</h2><ul>{chosen}</ul></section>', LD)
 
 OSS = [(g.replace("AI and knowledge systems", "AI").replace("Security and software supply chain", "Security").replace("Learning tools and engineering", "Learning tools"), '<ul class="repos">' + "".join(
     f'<li><h2><a href="{l[0][1]}">{t(n)}</a></h2><p>{t(d)}</p><p class="meta">{" ".join(f"<a href={chr(34)}{u}{chr(34)}>{a}</a>" for a, u in l)}</p></li>' for n, d, l in items) + "</ul>") for g, items in REPOS]
 page("projects.html", "Work | Jahidul Arafat", "Major systems, results of AI adoption, delivery improvements and open source by Jahidul Arafat.", [
     topic("map", "Major projects", "Major projects", "Systems I designed, led or contributed to. Open a row for details.", projects()),
-    topic("impact", "Results of AI adoption", "Results of AI adoption", "Five uses of AI in daily business, compared with the time before.", impact(),
-          source="My own comparison, from system logs, CRM reports, invoices and work times. Estimated means calculated from working hours. Costs are shown as a share of the cost before."),
+    topic("impact", "Results of AI adoption", "Results of AI adoption", "Five uses of AI in daily business, before and after. These are my own comparisons, from system logs, CRM reports, invoices and work times.", impact(),
+          source="Estimated means calculated from working hours. Where only a relative cost is given, the before and after columns are empty."),
     topic("results", "Delivery improvements", "Delivery improvements", "The same work, before and after I changed how it was done.", cuts()),
     topic("cities", "Cities Deliver proposal", "Cities Deliver: AI for public services", "I was lead AI solution architect for a proposal to this program, funded by The Rockefeller Foundation and OpenAI Foundation. Orange is the technical partner.", flow(*CITY, label="A general pattern. The proposal itself is not public.", side='<div><h2>Where it stands</h2>' + rows([(a, b) for a, b, _ in CITY_DATES]) + "</div>"),
           source="The proposal has been submitted and is not an award. Dates are from the [program page](https://www.rockefellerfoundation.org/cities-deliver-ai-solutions-for-public-services/)."),
@@ -274,24 +280,24 @@ page("projects.html", "Work | Jahidul Arafat", "Major systems, results of AI ado
 ])
 
 page("research.html", "Research | Jahidul Arafat", "Research by Jahidul Arafat on AI safety, language models, software supply chains and federated learning.", [
-    topic("limits", "AI safety", "Keeping AI applications within their limits", "My PhD work studies how to keep an AI application on its task while someone tries to push it off. These are the three attacks it has to survive.", tabs("Choose an attack", [(n, flow(l, st)) for n, l, st in GUARD]),
+    topic("limits", "AI safety", "Keeping AI applications within their limits", "My PhD work studies how to keep an AI application on its task while someone tries to push it off. Here are two common attacks, and the attacker who learns from each refusal.", tabs("Choose an attack", [(n, flow(l, st)) for n, l, st in GUARD]),
           "<p>Attacks are studied in fixed and adaptive form, on open-weight models that I quantize and serve on a university GPU server. The figure explains the problem and shows no results, because the papers are still in preparation.</p>", label="Status of this research"),
-    topic("papers", "Publications", "Publications", f"More than 20 papers and 150 citations, listed on [Google Scholar]({CONTACT[2][1]}).", papers()),
+    topic("papers", "Publications", "Publications", f"Recent papers are arXiv preprints. The full list, with more than 20 papers and 150 citations, is on [Google Scholar]({CONTACT[2][1]}).", papers()),
     topic("race", "Attack and defense", "AI on both sides of security", "Attackers and defenders both use AI now, and each move brings an answer.", flow(*RACE),
           source="I did research on this subject for a proposal that a consortium of universities and AI organizations submitted to the U.S. National Science Foundation. It is not an award. Consortium sites: [Alabama AI](https://alabama-ai.org/) and [Alabama SI](https://alabama-si.org/)."),
     topic("inside", "Model internals", "From model internals to production questions", "Most production questions about a language model trace back to one of five stages inside it.", inside(),
           "<p>Tensor-level work in PyTorch covers logits, gradients and KV-cache memory. Fine-tuning covers supervised training and PPO on existing models.</p>", label="Tools"),
-    topic("quantization", "Quantizing 12 models", "Quantizing and serving 12 language models", "I quantized, served and tested 12 open-weight language models on a single shared GPU.", tabs("Choose a view", [("Pipeline", flow(*QUANT)), ("Memory", shrink())]),
-          "<p>12 models from the Qwen, Llama, Gemma, Mistral, Phi and gpt-oss families. Most were converted to FP8, one to 4-bit AWQ, and all were served with vLLM. Memory shares on this page are for the weights only and follow from the number of bits. Measured results are not shown, because the papers are still in preparation.</p>", label="Models and tools"),
+    topic("quantization", "Quantizing 12 models", "Quantizing and serving 12 language models", "I quantized, served and tested 12 open-weight language models on one shared GPU server.", tabs("Choose a view", [("Pipeline", flow(*QUANT)), ("Memory", shrink())]),
+          "<p>12 models from the Qwen, Llama, Gemma, Mistral, Phi and gpt-oss families. Most were converted to FP8, one to 4-bit AWQ, and all were served with vLLM. Memory shares on this page are for the weights only and follow from the number of bits. Measured results are not shown, because the papers are still in preparation.</p>" + "<p>I have also written reference designs for training and serving on: " + ", ".join(f"{t(a[0].lower() + a[1:])} ({t(b)})" for a, b in TEMPLATES) + ".</p>", label="Models and tools"),
     topic("codecite", "Verified code answers", "Hybrid search gives more reliable citations", "CodeCite answers questions about code and shows the exact lines. Searching by keyword and by meaning together gave correct citations 92% of the time.", search(),
           "<p>180 questions on 30 Python repositories. Hybrid retrieval weights: 0.45 BM25, 0.55 BGE embeddings. Adding a code graph raised complete cross-file answers from 58% to 82% (p &lt; 0.001).</p>"
           + table(["Search", "Citation accuracy", "Precision", "Recall"], [(a, f"{b}%", f"{c}%", f"{d}%") for a, b, c, d in SEARCH]), source="Sole author. [arXiv:2512.12117](https://arxiv.org/abs/2512.12117), [code](https://github.com/jahidul-arafat/codecite), [design](architecture.html#codecite)"),
-    topic("honest", "Citation and invention", "Models that cite their source invent less", "Six language models answered the same questions. The more often a model cited its source, the less it made up.", models(),
-          "<p>Correlation between self-citation and hallucination: r = -0.72 (p &lt; 0.01), over six open-weight models.</p>" + table(["Model", "Self-cited", "Invented content"], [(n, f"{c}%", f"{h}%") for n, c, h, _ in MODELS]), source="Same study. [arXiv:2512.12117](https://arxiv.org/abs/2512.12117)"),
-    topic("hidden", "Software dependencies", "Hidden dependencies in software", "Each package quietly brings others with it. Across 500 projects in 10 ecosystems, Java's Maven brings in the most, not npm.", eco(),
+    topic("honest", "Citation and invention", "Models that cited their source more often invented less", "Six language models answered the same questions. Those that cited sources more often also made up less.", models(),
+          "<p>Each point is one open-weight model, tested on the same 180 questions. Six models show a pattern, not proof of cause.</p>" + table(["Model", "Self-cited", "Invented content"], [(n, f"{c}%", f"{h}%") for n, c, h, _ in MODELS]), source="Same study. [arXiv:2512.12117](https://arxiv.org/abs/2512.12117)"),
+    topic("hidden", "Software dependencies", "Hidden dependencies in software", "Each package brings others with it. Across 500 projects in 10 ecosystems, a package chosen in Java's Maven brings in the most others on average. npm projects are slightly larger in total.", eco(),
           "<p>500 open-source projects, 50 in each of 10 ecosystems. Amplification is transitive dependencies divided by direct ones. A few very large projects pull the Maven average (24.7) far above its median (4.0), so read both. 28% of Maven projects reach 10 times or more, against 12% for npm and none for Cargo or PyPI. Maven against npm: p = 1.85 × 10<sup>-6</sup>, Cliff's delta 0.494.</p>"
           + table(["Ecosystem", "Median", "Mean", "Max", "Projects at 10x or more", "Direct packages", "All packages"], [(e[0], f"{e[1]:g}", f"{e[2]:g}", f"{e[3]:g}", f"{e[4]}%", f"{e[5]:g}", f"{e[6]:g}") for e in ECO]),
-          source="Sole author. [arXiv:2512.14739](https://arxiv.org/abs/2512.14739). In related work, call-graph analysis showed that only 7.3% of reported indirect vulnerabilities can really be exploited."),
+          source="Sole author. [arXiv:2512.14739](https://arxiv.org/abs/2512.14739)."),
     topic("privacy", "Federated learning", "Domain rules reduce the cost of privacy", "Hospitals or factories can train one model without sharing data, but stronger privacy costs accuracy. Adding expert rules cut that loss by about half or more.", privacy(),
           "<p>Bosch production line data: 1.18 million samples, 968 sensor features. The five sites are simulated by splitting one public dataset, so a test on truly separate sites is still needed. Privacy levels are ε = 100, 10, 1 and 0.1. Values are utility loss in percent.</p>"
           + table(["Method", "ε = 100", "ε = 10", "ε = 1", "ε = 0.1"], [(n, *[f"{v}%" for v in vs]) for n, vs in PRIVACY[::-1] + PRIVACY_REST]), source="Sole author. [arXiv:2512.15759](https://arxiv.org/abs/2512.15759)"),
@@ -301,8 +307,7 @@ page("research.html", "Research | Jahidul Arafat", "Research by Jahidul Arafat o
 ])
 
 page("architecture.html", "Architecture | Jahidul Arafat", "Architecture designs by Jahidul Arafat, with the decisions behind them: digital government, AI agents, live streaming, PCI-DSS payments, fraud detection and e-commerce.",
-     [topic(a["id"], a["menu"], a["title"], a["sum"], flow(a["lanes"], a["steps"], "A general pattern of the design", side="<div><h2>Key decisions</h2>" + ul(a["decisions"]) + "</div>"), source=a["result"]) for a in ARCH]
-     + [topic("templates", "Reference designs for AI", "Reference designs for training and serving", "Eight reference designs, from a managed service to training at the edge.", rows(TEMPLATES))])
+     [topic(a["id"], a["menu"], a["title"], a["sum"], flow(a["lanes"], a["steps"], a.get("label", "A general pattern of the design"), side="<div><h2>Key decisions</h2>" + ul(a["decisions"]) + "</div>"), source=a["result"]) for a in ARCH])
 
 page("experience.html", "Experience | Jahidul Arafat", "Work history of Jahidul Arafat: Orange Business Development, Auburn University, Oracle, bKash, Harris Web Works and university leadership.",
      [topic("career", "Overview", "Experience", "Leading people and building systems since 2011.", timeline())] + [job(j) for j in JOBS])
@@ -316,6 +321,6 @@ page("about.html", "About | Jahidul Arafat", "How Jahidul Arafat works, with edu
     topic("talks", "Talks and service", "Talks and service", "", rows(TALKS)),
     topic("teaching", "Teaching", "Teaching", "", rows(TEACHING)),
     topic("certifications", "Certifications", "Certifications", "A range of years means the certificate had an end date. More are on [Credly](https://www.credly.com/users/jahidularafat).", rows(CERTS)),
-    topic("contact", "Contact", "Contact", "Email is the fastest way to reach me.", f'<p class="mail"><a href="mailto:jahidapon@gmail.com">jahidapon@gmail.com</a></p>'),
+    topic("contact", "Contact", "Contact", "Write to me about technology leadership, architecture review or the safe use of AI in your organization.", f'<p class="mail"><a href="mailto:jahidapon@gmail.com">jahidapon@gmail.com</a></p>'),
 ])
 print("built", len(PAGES) + 1, "pages,", sum(BUILT), "topics")

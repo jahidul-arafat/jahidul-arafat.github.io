@@ -11,29 +11,34 @@ CONTACT = [
 ]
 
 INTRO = [
-    "I am a technology leader and AI safety researcher. I advise the CEO, CTO and team leads of Orange Business Development Ltd. as **Chief Technology Advisor (Fractional CTO)**, and I am a **PhD student in AI safety** and Presidential Graduate Research Fellow at Auburn University, USA.",
-    "Since 2011 I have worked on digital government, cloud, payments, e-commerce and language models, most recently at Orange, Oracle, bKash and Harris Web Works. I have led teams in several countries, and I still design and write code myself.",
+    "I am a technology leader and AI safety researcher. As **Chief Technology Advisor (Fractional CTO)** at Orange Business Development Ltd., I advise the CEO, CTO and team leads, and direct a team of about 20 people in 3 countries.",
     "AI can now do much of the work on its own. My part is the judgment around it: finding the real problem, designing the system, directing AI agents under clear rules, and checking the result before anyone relies on it.",
+    "Since 2011 I have worked on digital government, cloud, payments and e-commerce, at Oracle, bKash and Harris Web Works before Orange. I am also a **PhD student in AI safety** and Presidential Graduate Research Fellow at Auburn University, USA.",
 ]
 
 # name, organization and years, one line, link
 SELECTED = [
-    ("myGov, national services platform", "Orange, 2025 to present", "Redesigned the internal architecture of Bangladesh's one-stop platform for government services with the Orange team. It is in use today.", "experience.html#orange"),
+    ("myGov, national services platform", "Orange, 2025 to present", "Redesigned the internal architecture of Bangladesh's one-stop platform for government services with the Orange team. It is in use today.", "projects.html#mygov"),
     ("National live streaming", "Oracle, 2022 to 2024", "Designed the cloud architecture for live cricket, sized for more than 10 million concurrent viewers.", "architecture.html#streaming"),
     ("Payment system for PCI-DSS", "bKash, 2021 to 2022", "Reviewed the system from architecture to source code with my team, redesigned it and took it to release.", "architecture.html#payments"),
-    ("AI in business operations", "Orange, 2025 to present", "Put AI to work in sales, finance and internal support. Invoice errors fell from 7% to 1%, measured.", "projects.html#impact"),
+    ("AI in business operations", "Orange, 2025 to present", "Put AI to work in sales, finance and internal support. In my own before-and-after comparison, invoice errors fell from 7% to 1%.", "projects.html#impact"),
     ("AI safety research", "Auburn University, 2024 to present", "Studying how to keep an AI application within its limits while someone tries to push it out.", "research.html#limits"),
 ]
 
 JOBS = [
-    dict(id="orange", stats=[('About 20', 'people led in 3 countries'), ('10', 'direct reports'), ('95%', 'less manual deployment work')], short="Orange BD", short_role="Chief Technology Advisor (Fractional CTO)", years="2025 to now", **{"from": 2025.54, "to": None},
+    dict(id="orange", stats=[('About 20', 'people led in 3 countries'), ('10', 'direct reports'), ('95%', 'less manual deployment work')], short="Orange BD", short_role="Chief Technology Advisor (Fractional CTO)", years="2025 to present", **{"from": 2025.54, "to": None},
          org="Orange Business Development Ltd.", roles=["Chief Technology Advisor (Fractional CTO)"], dates="Jul 2025 to present", place="Remote; company in Dhaka, Bangladesh",
-         scope="Advises the CEO, CTO and team leads, and leads a cross-functional team.",
+         scope="Advises the CEO, CTO and team leads, and directs a cross-functional team.",
          work=[
+             ("Leadership", [
+                 "Runs development with **AI coding agents under configured rules**, part of 50+ agents managed across industry and research work, with human review, model routing and token cost control.",
+                 "Ran **15+ executive and technical workshops** with 94% satisfaction, working with 10+ government agencies in 5+ countries.",
+                 "Cut manual deployment work by **95%** with infrastructure as code, software bills of materials (SBOM) and zero-trust pipelines on Microsoft Azure.",
+                 "Mentors engineers, sets delivery priorities, and reviews high-level, low-level, API and security designs.",
+             ]),
              ("Digital government", [
-                 "With the Orange team, redesigned the internal architecture of **[myGov](https://www.mygov.bd/)**, Bangladesh's one-stop platform for government services, and worked on its AI and retrieval-augmented generation (RAG). The new architecture is active.",
-                 "Enterprise Architect on a **World Bank-backed** national e-services platform in the Caribbean: wrote the initial technical design and leads its AI design.",
-                 "Presented that solution to World Bank and government stakeholders in several workshop sessions of 3 to 4 hours: studied existing systems, identified pain points, and worked with developers to turn each one into the design.",
+                 "With the Orange team, redesigned the internal architecture of **[myGov](https://www.mygov.bd/)**, Bangladesh's one-stop platform for government services, and worked on its AI and retrieval-augmented generation (RAG). The new architecture is in use today.",
+                 "Enterprise Architect on a **World Bank-backed** national e-services platform in the Caribbean: wrote the initial technical design, presented it to government and funding stakeholders, and leads its AI design.",
                  "Enterprise Architect for a **UNOPS** claims system in the Philippines, which shortened claim resolution time by 40%.",
                  "Lead AI solution architect for a proposal submitted to **[Cities Deliver: AI Solutions for Public Services](projects.html#cities)**, a program funded by The Rockefeller Foundation and OpenAI Foundation, with Orange as technical partner. Designed the overall proposal with the team.",
                  "Contributes to **UNDP** AI enablement work in Bangladesh as technical adviser.",
@@ -42,16 +47,10 @@ JOBS = [
              ("AI products", [
                  "AI Architect for **[HeyHomeX](https://heyhomex.com/)**, a live US real estate platform in Hawaii, USA: designed its RAG-based AI and managed the lead architect, lead developer and development team.",
                  "Leads the design of a retail intelligence system for the UK, including its recommendation engine. It is under development.",
-                 "Led solution design for **PodCast Buddy**, an AI assistant for podcasts, with 3x growth in user engagement and a beta launch in 2 markets.",
+                 "Led solution design for **PodCast Buddy**, an AI assistant for live podcasts. It is live and rated 4.5 out of 5 by customers.",
                  "Designs RAG solutions and Model Context Protocol (MCP) servers that connect AI agents to business systems.",
-             ]),
-             ("Leading people and delivery", [
-                 "Runs development with **AI coding agents under configured rules**, part of 50+ agents managed across industry and research work, with human review, model routing and token cost control.",
-                 "Ran **15+ executive and technical workshops** with 94% satisfaction, working with 10+ government agencies in 5+ countries.",
-                 "Cut manual deployment work by **95%** with infrastructure as code, software bills of materials (SBOM) and zero-trust pipelines on Microsoft Azure.",
-                 "Mentors engineers, sets delivery priorities, and reviews high-level, low-level, API and security designs.",
              ])]),
-    dict(id="auburn", stats=[('12', 'open-weight language models served and benchmarked'), ('92%', 'citation accuracy, CodeCite')], short="Auburn University", short_role="Research Fellow", years="2024 to now", **{"from": 2024.62, "to": None},
+    dict(id="auburn", stats=[('12', 'open-weight language models served and benchmarked'), ('92%', 'citation accuracy, CodeCite')], short="Auburn University", short_role="Research Fellow", years="2024 to present", **{"from": 2024.62, "to": None},
          org="Auburn University, USA", roles=["Presidential Graduate Research Fellow and Woltosz Fellow, PhD research in AI safety", "Lead Avatar Technology Developer, AI@AU (Apr 2026 to present)", "AI Security Researcher, AU-CAICE, internship (Sep 2026 to present)"],
          dates="Aug 2024 to present", place="Auburn, Alabama, USA",
          scope="Doctoral research in AI safety and AI agent safety, with avatar technology and AI security work.",
@@ -60,7 +59,7 @@ JOBS = [
                  "Studies how to keep AI applications and AI agents within safe limits, and how to test that they stay there.",
                  "Leads the design of a **secure orchestrator for AI agents** at AU-CAICE.",
                  "Works on AI attack and defense with about 20 security experts from universities and industry, including research for a consortium proposal submitted to the U.S. National Science Foundation (NSF).",
-                 "Quantized, served and benchmarked **12 open-weight language models** on one GPU server.",
+                 "Quantized, served and benchmarked **12 open-weight language models** on one shared GPU server.",
              ]),
              ("Avatar and voice technology", [
                  "Co-developed **[AUBRIA](https://aubria.ai/)**, Auburn's AI presenter, with conversational AI, voice synthesis and real-time lip sync.",
@@ -70,7 +69,7 @@ JOBS = [
              ("Software systems research", [
                  "Built **CodeCite**, a citation-grounded RAG system with a code graph, evaluated across 6 language models.",
                  "Measured hidden dependencies in **500 projects across 10 package ecosystems**.",
-                 "Showed through call-graph analysis that only **7.3%** of reported indirect vulnerabilities can be exploited.",
+                 "Showed through call-graph analysis that only **7.3%** of reported indirect vulnerabilities were in code the application could reach.",
                  "Co-authored **GraphRAG-GRC**, a knowledge graph and RAG framework for cross-border compliance.",
              ])]),
     dict(id="oracle", stats=[('10M+', 'concurrent viewers, by design'), ('30,000+', 'government websites moved to cloud'), ('51% to 82%', 'GPU utilization')], short="Oracle", short_role="Senior Solution & Cloud Architect", years="2022 to 2024", **{"from": 2022.2, "to": 2024.58},
@@ -103,7 +102,7 @@ JOBS = [
              "Coordinated teams moving the Merchant App from Microsoft Azure to on-premises infrastructure.",
              "Raised customer lifetime value by 18% with predictive analytics and A/B-tested campaigns.",
          ])]),
-    dict(id="hww", stats=[('2 hours to 15 min', 'deployment time'), ('71%', 'fewer production incidents'), ('97%', 'delivered on time')], short="Harris Web Works", short_role="Lead DevOps Engineer", years="2019 to 2021", **{"from": 2019.6, "to": 2021.4},
+    dict(id="hww", stats=[('2 hours to 15 min', 'deployment time'), ('71%', 'fewer production incidents'), ('8 hours to 45 min', 'build pipeline')], short="Harris Web Works", short_role="Lead DevOps Engineer", years="2019 to 2021", **{"from": 2019.6, "to": 2021.4},
          org="Harris Web Works (HWW Digital Services)", roles=["Lead DevOps Engineer"], dates="Aug 2019 to May 2021", place="USA, remote",
          scope="US e-commerce agency. Five direct reports, with teams in the USA, Bangladesh and China.",
          work=[("", [
@@ -146,15 +145,15 @@ PAPERS = [
     ("Software supply chains and distributed systems", [
         dict(title="How Deep Does Your Dependency Tree Go? An Empirical Study of Dependency Amplification Across 10 Package Ecosystems", url=AX + "2512.14739", authors="Jahidul Arafat", venue="arXiv:2512.14739, December 2025", top=1,
              note="Measures how many hidden packages one declared dependency brings in, across 500 projects. Maven shows the highest amplification, not npm."),
-        dict(title="Detecting and Preventing Latent Risk Accumulation in High-Performance Software Systems", url=AX + "2510.03712", authors="Jahidul Arafat, Kh. M. Moniruzzaman, Shamim Hossain, Fariha Tasmin", venue="arXiv:2510.03712, October 2025", top=1,
+        dict(title="Detecting and Preventing Latent Risk Accumulation in High-Performance Software Systems", url=AX + "2510.03712", authors="Jahidul Arafat, Kh. M. Moniruzzaman, Shamim Hossain, Fariha Tasmin", venue="arXiv:2510.03712, October 2025",
              note="Shows how optimizations such as very effective caches can hide fragility, and proposes tools to find that risk early."),
         dict(title="Next-Generation Event-Driven Architectures: Performance, Scalability, and Intelligent Orchestration Across Messaging Frameworks", url=AX + "2510.04404", authors="Jahidul Arafat, Fariha Tasmin, Sanjaya Poudel", venue="arXiv:2510.04404, October 2025",
              note="Compares messaging frameworks, including Kafka, RabbitMQ, Pulsar and NATS JetStream."),
     ]),
     ("Federated learning, medical AI and genomics", [
-        dict(title="Disease Burden over Skin Tone: Decomposing the Dermatology-AI Generalization Gap", url=AX + "2609.02111", authors="Nirajan Kunwor, Sanjaya Poudel, Quoc-Huy Trinh, Jahidul Arafat, Sunil Kumar Gaire", venue="arXiv:2609.02111, September 2026",
+        dict(title="Disease Burden over Skin Tone: Decomposing the Dermatology-AI Generalization Gap", url=AX + "2609.02111", authors="Nirajan Kunwor, Sanjaya Poudel, Quoc-Huy Trinh, Jahidul Arafat, Sunil Kumar Gaire", venue="arXiv:2609.02111, September 2026", top=1,
              note="Finds that changes in disease type explain more of the performance gap than skin tone does."),
-        dict(title="Semantic-Constrained Federated Aggregation: Convergence Theory and Privacy-Utility Bounds for Knowledge-Enhanced Distributed Learning", url=AX + "2512.15759", authors="Jahidul Arafat", venue="arXiv:2512.15759, December 2025",
+        dict(title="Semantic-Constrained Federated Aggregation: Convergence Theory and Privacy-Utility Bounds for Knowledge-Enhanced Distributed Learning", url=AX + "2512.15759", authors="Jahidul Arafat", venue="arXiv:2512.15759, December 2025", top=1,
              note="Adds domain knowledge to federated learning, so updates that break known rules are handled differently."),
         dict(title="Synthetic-to-Real Transfer Learning for Chromatin-Sensitive PWS Microscopy", url=AX + "2510.22239", authors="Jahidul Arafat, Sanjaya Poudel", venue="arXiv:2510.22239, October 2025",
              note="Trains a cell nucleus segmentation model on synthetic images only."),
@@ -194,12 +193,12 @@ VALUE = [
         ("AI agents", "ai", [("a1", "Research agent", ""), ("a2", "Coding agent", ""), ("a3", "Testing agent", ""), ("a4", "Writing agent", "")]),
         ("Result", "data", [("done", "Work you can trust", "")]),
     ], [
-        ("think>design", "**Think.** I find the real problem first, and decide what a good answer must look like.", ""),
-        ("design>a1 design>a2 design>a3 design>a4", "**Design.** I split the work with AI and give each agent its rules: tools, model, budget and limits.", ""),
-        ("a1>check a3>check a4>check", "**Direct.** The agents work side by side and bring the work back to me.", ""),
-        ("a2>check", "**Doubt.** One result looks right, but it is wrong. AI is confident either way.", "bad"),
-        ("check>a2", "**Correct.** I send it back with the reason, and the rule is improved for next time.", ""),
-        ("a2>check check>done", "**Approve.** Only checked work goes out.", "ok"),
+        ("think>design", "I find the real problem first, and decide what a good answer must look like.", ""),
+        ("design>a1 design>a2 design>a3 design>a4", "I split the work with AI and give each agent its rules: tools, model, budget and limits.", ""),
+        ("a1>check a3>check a4>check", "The agents work side by side and bring the work back to me.", ""),
+        ("a2>check", "One result looks right, but it is wrong. AI is confident either way.", "bad"),
+        ("check>a2", "I send it back with the reason, and the rule is improved for next time.", ""),
+        ("a2>check check>done", "Only checked work goes out.", "ok"),
     ]),
     ("Without direction", [
         ("Request", "person", [("ask", "A vague request", "no goal, no rules")]),
@@ -218,7 +217,7 @@ ARCH = [
          lanes=[
              ("Channels", "person", [("portal", "Citizen portal", "web and mobile"), ("staff", "Staff portal", "review and decide")]),
              ("Trust", "system", [("sso", "Single sign-on", "who is asking"), ("consent", "Consent", "what they allow"), ("sign", "eSignature", "sign and verify")]),
-             ("Gateway", "system", [("gate", "API gateway", "the only way in")]),
+             ("Gateway", "system", [("gate", "API gateway", "one entry to services")]),
              ("Services", "ai", [("once", "Once-only engine", "reuse what is known"), ("case", "Case management", "tasks and decisions"), ("rules", "Rules and fees", "kept outside code")]),
              ("Integration", "system", [("adapt", "Registry adapters", "one for each registry"), ("bus", "Event bus", "with safe retries")]),
              ("Registries", "data", [("civil", "Civil", ""), ("biz", "Business", ""), ("tax", "Tax", ""), ("land", "Land", "")]),
@@ -228,14 +227,14 @@ ARCH = [
              ("sso>gate consent>gate gate>once", "The request passes one guarded entry and reaches the once-only engine.", ""),
              ("once>adapt adapt>civil adapt>tax", "The engine asks a registry only for what is still missing.", ""),
              ("civil>adapt tax>adapt adapt>once", "The answers come back. The registries stay the owners of their data.", "ok"),
-             ("once>gate gate>portal", "The citizen sees a form that is already filled in, and only confirms it.", "ok"),
-             ("rules>case case>staff", "Rules prepare the case, and a government officer makes the decision.", ""),
-             ("case>bus bus>biz bus>land", "The change is sent on. If a registry is offline, the message waits and is tried again.", ""),
+             ("once>gate gate>portal portal>sign", "The citizen sees a form that is already filled in, confirms it, and signs where the service requires it.", "ok"),
+             ("rules>case case>staff staff>case", "Rules prepare the case. A government officer makes the decision and returns it.", ""),
+             ("case>bus bus>adapt adapt>biz adapt>land", "The change goes out through the same adapters. If a registry is offline, the message waits and is tried again.", ""),
          ],
          decisions=["One adapter for each registry, so one can change or go offline without breaking the rest.", "Registries keep ownership. The platform holds reusable copies with an end date, never a new master record.", "Stronger proof of identity only when the risk is higher, such as signing."],
          result="Generalized from my own architecture work. It shows a design, not measured results."),
     dict(id="agents", menu="Multi-agent orchestration", title="Multi-agent orchestration with fixed patterns",
-         sum="Agents that talk freely are hard to predict, test and pay for. In this design, the way they cooperate is chosen, named and logged.",
+         sum="Agents that talk freely are hard to predict, test and pay for. In this design, the way they cooperate is chosen and named in advance.",
          lanes=[
              ("Request", "person", [("user", "User", "web or API")]),
              ("Coordination", "system", [("mgr", "Agent manager", "creates and assigns"), ("pick", "Pattern choice", "how to cooperate")]),
@@ -250,10 +249,10 @@ ARCH = [
              ("vec>par sql>par cache>par par>spec", "They bring the facts together, and the expert checks them.", ""),
              ("spec>val val>user", "The combined answer is validated before the user sees it.", "ok"),
          ],
-         decisions=["Offer five fixed patterns in place of open conversation.", "Give agents one shared way to reach documents and databases.", "Validate the combined answer before it reaches the user."],
+         decisions=["Five fixed patterns instead of open conversation. This is less flexible, but each run can be tested and its cost limited.", "Give agents one shared way to reach documents and databases.", "Validate the combined answer before it reaches the user."],
          result="Personal project, designed and built hands-on. [Code](https://gitlab.com/jza0145/autogen_multiagent_hybrid_datasource)."),
     dict(id="codecite", menu="Verified code answers", title="Code answers with verified citations",
-         sum="Language models can point to files or lines that do not exist. CodeCite checks every answer against the real code.",
+         sum="Language models can point to files or lines that do not exist. CodeCite checks every citation against the real code.",
          lanes=[
              ("Question", "person", [("dev", "Developer", "asks about the code")]),
              ("Search", "system", [("bm", "Keyword search", "BM25"), ("emb", "Meaning search", "BGE embeddings")]),
@@ -266,9 +265,9 @@ ARCH = [
              ("bm>graph emb>graph graph>rank", "The code graph adds related files that search alone would not return.", ""),
              ("rank>pack pack>llm", "The best pieces, with line numbers, go to the language model.", ""),
              ("llm!cite", "A citation that does not match real lines is stopped here.", "bad"),
-             ("llm>cite cite>dev", "Only an answer whose sources check out reaches the developer.", "ok"),
+             ("llm>cite cite>dev", "An answer passes when the lines it cites match the retrieved code.", "ok"),
          ],
-         decisions=["Combine keyword and meaning search, because each misses what the other finds.", "Use the import graph to bring in related files that search alone would not return.", "Check citations by program, outside the model."],
+         decisions=["Combine keyword and meaning search, because each misses what the other finds.", "Use the import graph to bring in related files that search alone would not return.", "Check citations by program, outside the model. This proves that the source exists. Whether it supports the answer still needs judgment."],
          result="Sole author of the paper and system. 92% citation accuracy over 180 queries on 30 Python repositories, tested with 6 language models. [Paper](https://arxiv.org/abs/2512.12117) and [code](https://github.com/jahidul-arafat/codecite)."),
     dict(id="podcast", menu="Live conversation agents", title="Real-time agents for live conversation",
          sum="PodCast Buddy follows a podcast as it happens and helps the host ask better questions.",
@@ -287,11 +286,11 @@ ARCH = [
          decisions=["Several small agents, each with one job.", "Suggestions go to the host only, so a person always speaks."],
          result="Designed at Orange BD with the team, on OpenAI models. Live, rated 4.5 out of 5 by customers."),
     dict(id="avatar", menu="Real-time AI avatar", title="Real-time AI avatar with layered controls",
-         sum="AUBRIA, Auburn's AI presenter, listens, answers and speaks in real time, without giving away private information.",
+         sum="AUBRIA, Auburn's AI presenter, listens, answers and speaks in real time, with controls that reduce the risk of giving away private information.",
          lanes=[
              ("Audience", "person", [("ppl", "Visitor", "asks out loud")]),
              ("Think", "ai", [("conv", "Conversational AI", "finds the answer")]),
-             ("Protect", "data", [("ctrl", "Layered controls", "stop private information")]),
+             ("Protect", "data", [("ctrl", "Layered controls", "hold private information")]),
              ("Speak", "system", [("voice", "Voice synthesis", ""), ("lip", "Lip sync", "sound and mouth match"), ("face", "Face pipeline", "several identities")]),
              ("Stage", "person", [("aub", "AUBRIA answers", "live")]),
          ],
@@ -304,7 +303,7 @@ ARCH = [
          ],
          decisions=["Several layers of control, so one mistake does not leak information.", "Open and proprietary models together, each where it fits best."],
          result="Co-developed at Auburn University, USA. AUBRIA co-presented a conference opening keynote in New York, USA, in 2026. [Meet AUBRIA](https://aubria.ai/)."),
-    dict(id="streaming", menu="National live streaming", title="National live streaming platform",
+    dict(id="streaming", label="A general pattern, viewer side only. Video ingest, encoding and origin are not drawn.", menu="National live streaming", title="National live streaming platform",
          sum="A big match brings most viewers within minutes, and a failure during play cannot be repaired later.",
          lanes=[
              ("Viewers", "person", [("mob", "Mobile apps", ""), ("web", "Web", ""), ("tv", "Connected TV", "")]),
@@ -316,14 +315,14 @@ ARCH = [
          steps=[
              ("mob>cdn web>cdn tv>cdn", "The match starts and everyone arrives at once.", ""),
              ("cdn>mob cdn>web cdn>tv", "The edge serves the video from nearby, so most requests end here.", "ok"),
-             ("mob>waf waf>lb lb>play", "Only sign-in and playback rights go further, and harmful traffic is filtered.", ""),
+             ("mob>waf waf>lb lb>play lb>cat", "Only sign-in and playback rights go further, and harmful traffic is filtered.", ""),
              ("play>ch ch>db", "Services ask the cache first. The database sees very little.", ""),
              ("scale>play scale>cat play>ev", "Capacity grows with demand, and analytics runs on its own stream.", "ok"),
          ],
-         decisions=["Start from workload and traffic analysis, and size for the peak.", "Let the edge serve video, so the core only handles sign-in, playback rights and catalogue.", "Run services in containers with automatic scaling.", "Keep analytics on its own event stream, away from playback."],
+         decisions=["Start from workload and traffic analysis, and size for the peak.", "Let the edge serve video, so the core only handles sign-in, playback rights and catalogue.", "Prepare capacity before the match instead of trusting automatic scaling alone. Some of it sits idle, but a sudden crowd is served.", "Keep analytics on its own event stream, away from playback."],
          result="Designed at Oracle, from analysis to go-live, with streaming providers in Singapore. Design capacity: 10M+ concurrent users and 99.9% availability."),
     dict(id="payments", menu="Payments under PCI-DSS", title="Payment architecture for PCI-DSS",
-         sum="Any system that touches card data falls under strict PCI-DSS rules. A small boundary keeps the rest of the platform out of them.",
+         sum="Any system that touches card data falls under strict PCI-DSS rules. Separating card storage and processing keeps the strictest controls in one small place.",
          lanes=[
              ("Outside", "person", [("app", "Customer app", ""), ("net", "Card networks", "Visa, Mastercard, Amex")]),
              ("Public zone", "system", [("fw", "Web firewall", "filters traffic"), ("plb", "Load balancer", "encrypted only")]),
@@ -332,11 +331,11 @@ ARCH = [
              ("Evidence", "data", [("log", "Access log", "who touched what"), ("mon", "Monitoring", "alerts and review")]),
          ],
          steps=[
-             ("app>fw fw>plb", "A payment arrives, encrypted, and passes the firewall.", ""),
-             ("plb>pay pay>wal", "The payment service checks it in several steps before money moves.", ""),
-             ("pay>card card>vault", "Only this one call may enter the card data zone.", ""),
-             ("card>net net>card", "The card network approves the payment.", "ok"),
-             ("card>log pay>log log>mon", "Every zone writes down who touched what, ready for the audit.", ""),
+             ("app>fw fw>plb plb>pay", "A payment arrives encrypted, passes the firewall and is checked in several steps.", ""),
+             ("pay>card card>vault", "Only the payment service may call the card data zone.", ""),
+             ("card>net net>card", "The card network approves or declines the payment.", ""),
+             ("card>pay pay>wal", "Only after approval does the balance move.", "ok"),
+             ("fw>log pay>log card>log log>mon", "Every zone records who touched what, ready for the audit.", ""),
          ],
          decisions=["Separate card data into its own zone, reached by very few services.", "Validate each transaction in several steps before money moves.", "Collect access records from all zones, so an audit has its evidence."],
          result="At bKash, my team and I reviewed the payment system from architecture to source code, re-architected it for PCI-DSS in the cloud and on-premises, and released it. Shown here as a general pattern."),
@@ -346,15 +345,15 @@ ARCH = [
              ("Payments", "person", [("tx", "Payment", "one of many")]),
              ("Detect", "ai", [("mod", "Fraud model", "gives a risk score")]),
              ("Decide", "system", [("pass", "Goes through", "low risk"), ("hold", "Held for review", "high risk")]),
-             ("Learn", "data", [("lab", "Reviewed cases", "what was really fraud"), ("train", "Automated retraining", "with new cases"), ("test", "Test", "better than the old one?")]),
+             ("Learn", "data", [("lab", "Known cases", "reviewed or reported"), ("train", "Automated retraining", "with new cases"), ("test", "Test", "better than the old one?")]),
          ],
          steps=[
              ("tx>mod mod>pass", "A normal payment gets a low score and goes through.", "ok"),
              ("tx>mod mod>hold", "A strange one gets a high score and waits for review.", "bad"),
-             ("hold>lab lab>train", "Each reviewed case becomes a lesson.", ""),
+             ("hold>lab pass>lab lab>train", "Reviewed cases, and fraud reported later, become training data.", ""),
              ("train>test test>mod", "The new model replaces the old one only if it tests better.", "ok"),
          ],
-         decisions=["Retrain by pipeline, not by hand.", "Test before release, so learning cannot make the model worse."],
+         decisions=["Retrain by pipeline, not by hand.", "Test on recent payments before release, so a weaker model is not put to work."],
          result="I led the machine learning team at bKash that built fraud detection models with a 92% detection rate, and the automated retraining behind them. Shown here as a general pattern."),
     dict(id="stores", menu="Multi-region e-commerce", title="Multi-region e-commerce platform",
          sum="Releases took hours and carried risk, and the stores had to stay online while they changed.",
@@ -367,11 +366,11 @@ ARCH = [
          ],
          steps=[
              ("git>ci ci>img", "A change is built, tested and checked for privacy rules.", ""),
-             ("img>ops ops>can can>ra", "A small share of users gets it first.", ""),
+             ("img>ops git>ops ops>can can>ra", "A small share of users gets it first.", ""),
              ("ops>ra ops>rb", "If all is well, every region follows. The setup is the same code.", "ok"),
              ("ra>red ra>dbs rb>red rb>dbs", "Each region has its own copy of the data, so either one can take over.", ""),
          ],
-         decisions=["Keep every setting in Git, so each environment can be rebuilt.", "Release to a small share of traffic first.", "Build regions from the same code, so either one can take over.", "Run privacy and compliance checks in the pipeline."],
+         decisions=["Keep every setting in Git, so each environment can be rebuilt.", "Release to a small share of traffic first.", "Run a full second region. It costs more, but a regional failure does not close the shop.", "Run privacy and compliance checks in the pipeline."],
          result="Led at Harris Web Works. Deployment time fell from 2 hours to 15 minutes, production incidents by 71% and infrastructure cost by 25%, with 99.99% uptime."),
 ]
 
@@ -392,14 +391,14 @@ IMPACT = [
 FAMILIES = ["Qwen", "Llama", "Gemma", "Mistral", "Phi", "gpt-oss"]
 QUANT = ([
     ("Six families", "ai", [(f.lower().replace("-", ""), f, "") for f in FAMILIES]),
-    ("Shrink", "system", [("fp8", "FP8", "8 bits per number"), ("awq", "4-bit AWQ", "4 bits per number")]),
-    ("Serve", "person", [("vllm", "vLLM", "one shared GPU")]),
+    ("Convert", "system", [("fp8", "FP8", "8 bits per number"), ("awq", "4-bit AWQ", "4 bits per number")]),
+    ("Serve", "person", [("vllm", "vLLM", "one shared GPU server")]),
     ("Measure", "data", [("bench", "Benchmark", "same tests for all"), ("cmp", "Compare", "FP8 against 16-bit")]),
 ], [
-    (" ".join(f.lower().replace("-", "") + ">fp8" for f in FAMILIES), "Twelve open-weight models from six families. Most are shrunk to 8 bits per number.", ""),
-    ("awq", "The strongest compression uses 4 bits. AWQ protects the numbers that matter most.", ""),
-    ("fp8>vllm awq>vllm", "The shrunk models take turns on one shared GPU.", ""),
-    ("vllm>bench vllm>cmp", "Each one runs the same tests, so the cost of shrinking can be seen.", "ok"),
+    (" ".join(f.lower().replace("-", "") + ">fp8" for f in FAMILIES), "Twelve open-weight models from six families. Most are converted to 8 bits per number.", ""),
+    ("awq", "One of the 12 uses 4 bits instead. AWQ protects the numbers that matter most.", ""),
+    ("fp8>vllm awq>vllm", "The converted models take turns on one shared GPU server.", ""),
+    ("vllm>bench vllm>cmp", "Each one runs the same tests, so any loss in quality can be seen.", "ok"),
 ])
 
 TEMPLATES = [
@@ -419,7 +418,7 @@ REPOS = [
         ("JALPA", "Python toolkit for log forensics, to find the main threat actor in server logs.", [("Code", GH + "JALPA-log-forensics-Python-Toolkit")]),
         ("Java dependency parser", "Reads Java source code and maps the dependencies between classes. TypeScript and Java.", [("Code", GH + "java-ast-dependency-parser-research")]),
     ]),
-    ("Learning tools and engineering", [
+    ("Learning material", [
         ("Bellman-Ford visualization", "Step through the shortest path algorithm on a graph.", [("Open", LIVE + "bellman-ford-visualization/"), ("Code", GH + "bellman-ford-visualization")]),
         ("Prim's algorithm visualization", "Watch a minimum spanning tree grow step by step.", [("Open", LIVE + "prims_mst_visualization/"), ("Code", GH + "prims_mst_visualization")]),
         ("AUbatch", "A CPU job scheduler in the browser with first-come, shortest-job and priority policies, and a benchmark.", [("Open", LIVE + "aubatch/"), ("Code", GH + "aubatch")]),
@@ -473,22 +472,23 @@ OTHER_CUTS = [("Manual deployment work", "Orange BD", 95), ("Page-load time", "H
 
 AREAS = ["AI", "Cloud", "Security", "Public service", "Payments", "Lead role"]
 PROJECTS = [
-    ("Cities Deliver", "Lead AI solution architect", "2026", "Submitted", "AI, Public service, Lead role", "Lead AI solution architect for a proposal to a program funded by The Rockefeller Foundation and OpenAI Foundation. [See more](#cities)."),
-    ("AI scope and safety, PhD research", "Researcher", "2024 to now", "In progress", "AI, Security, Lead role", "Studies how to keep an AI application on its job, and tests defenses against attackers who adapt. [See more](research.html#limits)."),
-    ("AI attack and defense, NSF proposal", "Researcher", "2026", "Submitted", "AI, Security", "Research on the AI arms race for a proposal that the Alabama AI and Alabama SI consortium submitted to the U.S. National Science Foundation. [See more](research.html#race)."),
-    ("AI agent orchestrator", "Design lead", "2026", "In design", "AI, Security, Lead role", "Leads the design of a secure orchestrator for AI agents at AU-CAICE, Auburn University, USA."),
-    ("AUBRIA, AI presenter", "Co-developer", "2026", "Live", "AI", "Co-developed [Auburn's talking avatar](https://aubria.ai/) and co-presented a conference opening keynote with it in New York, USA."),
-    ("myGov, Bangladesh", "Architect, with the Orange team", "2025 to now", "Live", "AI, Public service", "With the Orange team, redesigned the internal architecture of the [one-stop platform for government services](https://www.mygov.bd/), and worked on its AI."),
-    ("Caribbean e-services platform", "Enterprise Architect", "2026", "In progress", "AI, Public service, Lead role", "Enterprise Architect on a World Bank-backed national platform: wrote the initial technical design and leads its AI design."),
-    ("HeyHomeX", "AI Architect", "2025 to now", "Live", "AI, Lead role", "AI Architect for a [US real estate platform](https://heyhomex.com/) that matches homes and neighborhoods to how people live."),
-    ("UK retail intelligence", "Design lead", "2025 to now", "In build", "AI, Lead role", "Leads the design of the system and its recommendation engine."),
-    ("UNOPS claims system", "Enterprise Architect", "2025 to now", "Delivered", "Public service, Lead role", "Enterprise Architect for a system in the Philippines that cut claim resolution time by 40%."),
+    ("myGov, Bangladesh", "Architect, with the Orange team", "2025 to present", "Live", "AI, Public service", "With the Orange team, redesigned the internal architecture of the [one-stop platform for government services](https://www.mygov.bd/), and worked on its AI."),
     ("National live streaming", "Cloud architect", "2022 to 2024", "Live", "Cloud, Lead role", "Designed the full cloud architecture for live cricket, for 10M+ concurrent viewers by design. [See the design](architecture.html#streaming)."),
+    ("PCI-DSS readiness, bKash", "Lead, with my team", "2021 to 2022", "Delivered", "Cloud, Security, Payments, Lead role", "With my team, reviewed the payment system from architecture to source code, re-architected it for the cloud and on-premises, and released it. [See the pattern](architecture.html#payments)."),
     ("Bangladesh National Portal", "Cloud architect", "2022 to 2024", "Live", "Cloud, Public service, Lead role", "Designed the move of 30,000+ government websites to Oracle Cloud."),
+    ("UNOPS claims system", "Enterprise Architect", "Since 2025", "Delivered", "Public service, Lead role", "Enterprise Architect for a system in the Philippines that cut claim resolution time by 40%."),
     ("Global NGO cloud migration", "Solution design lead", "2022 to 2024", "Live", "Cloud, Lead role", "Led solution design for the ERP and cloud migration of one of the world's largest NGOs, working in 50+ countries."),
-    ("PCI-DSS readiness, bKash", "Lead, with my team", "2021 to 2022", "Done", "Cloud, Security, Payments, Lead role", "With my team, reviewed the payment system from architecture to source code, re-architected it for the cloud and on-premises, and released it. [See the pattern](architecture.html#payments)."),
-    ("Fraud detection models", "Machine learning team lead", "2021 to 2022", "Done", "AI, Payments, Lead role", "Led the bKash machine learning team that built models with a 92% detection rate."),
-    ("Multi-region online stores", "Lead DevOps Engineer", "2019 to 2021", "Done", "Cloud, Lead role", "Led cloud hosting and releases for US online stores, with 99.99% uptime. [See the design](architecture.html#stores)."),
+    ("HeyHomeX", "AI Architect", "2025 to present", "Live", "AI, Lead role", "AI Architect for a [US real estate platform](https://heyhomex.com/) that matches homes and neighborhoods to how people live."),
+    ("PodCast Buddy", "Solution design lead", "2025 to present", "Live", "AI, Lead role", "AI agents that help a podcast host during the conversation, designed with the Orange team. [See the design](architecture.html#podcast)."),
+    ("Fraud detection models", "Machine learning team lead", "2021 to 2022", "Delivered", "AI, Payments, Lead role", "Led the bKash machine learning team that built models with a 92% detection rate."),
+    ("Multi-region online stores", "Lead DevOps Engineer", "2019 to 2021", "Delivered", "Cloud, Lead role", "Led cloud hosting and releases for US online stores, with 99.99% uptime. [See the design](architecture.html#stores)."),
+    ("AUBRIA, AI presenter", "Co-developer", "2026", "Live", "AI", "Co-developed [Auburn's talking avatar](https://aubria.ai/) and co-presented a conference opening keynote with it in New York, USA."),
+    ("Caribbean e-services platform", "Enterprise Architect", "2026", "In progress", "AI, Public service, Lead role", "Enterprise Architect on a World Bank-backed national platform: wrote the initial technical design and leads its AI design."),
+    ("UK retail intelligence", "Design lead", "2025 to present", "In build", "AI, Lead role", "Leads the design of the system and its recommendation engine."),
+    ("AI agent orchestrator", "Security researcher, design lead", "2026", "In design", "AI, Security, Lead role", "Leads the design of a secure orchestrator for AI agents at AU-CAICE, Auburn University, USA."),
+    ("AI scope and safety, PhD research", "Researcher", "2024 to present", "In progress", "AI, Security, Lead role", "Studies how to keep an AI application on its job, and tests defenses against attackers who adapt. [See more](research.html#limits)."),
+    ("Cities Deliver", "Lead AI solution architect", "2026", "Submitted", "AI, Public service, Lead role", "Lead AI solution architect for a proposal to a program funded by The Rockefeller Foundation and OpenAI Foundation. [See more](#cities)."),
+    ("AI attack and defense, NSF proposal", "Researcher", "2026", "Submitted", "AI, Security", "Research on the AI arms race for a proposal that the Alabama AI and Alabama SI consortium submitted to the U.S. National Science Foundation. [See more](research.html#race)."),
 ]
 
 CITY = ([
@@ -496,11 +496,11 @@ CITY = ([
     ("AI", "ai", [("sort", "Sort", "type and place"), ("grp", "Group", "find repeats"), ("sug", "Suggest", "what to do first")]),
     ("City staff", "data", [("dec", "Officer decides", "AI never approves"), ("crew", "Crew acts", "")]),
 ], [
-    ("res>sort", "**Report.** A resident describes a problem in everyday language.", ""),
-    ("sort>grp grp>sug", "**Sort.** AI finds the type and place, and groups repeats. People cannot do this fast enough by hand.", ""),
-    ("sug>dec", "**Decide.** A city officer checks the suggestion and decides. AI proposes and never approves.", ""),
-    ("dec>crew", "**Act.** The right crew goes to the right place first.", "ok"),
-    ("crew>res", "**Reply.** The resident hears what was done. Trust grows, and the next report is better.", "ok"),
+    ("res>sort", "A resident describes a problem in everyday language.", ""),
+    ("sort>grp grp>sug", "AI finds the type and place, and groups repeats. People cannot do this fast enough by hand.", ""),
+    ("sug>dec", "A city officer checks the suggestion and decides. AI proposes and never approves.", ""),
+    ("dec>crew", "The right crew goes to the right place first.", "ok"),
+    ("crew>res", "The resident hears what was done. Trust grows, and the next report is better.", "ok"),
 ])
 CITY_DATES = [("Oct 2026", "Call opened", 1), ("Nov 2026", "First round closed; proposal submitted", 1), ("Jan 2027", "Interviews", 0), ("Mar 2027", "Second round due", 0), ("Apr 2027", "Decision", 0)]
 
@@ -517,14 +517,14 @@ GUARD = [
         ("msg>inp", "A normal document arrives. Inside it, someone has hidden an instruction.", "bad"),
         ("inp>llmx", "The check sees ordinary text and lets it pass.", "bad"),
         ("llmx>outp", "The model may obey the hidden words as if its owner wrote them.", "bad"),
-        ("outp!ans", "A second check, outside the model, is the last chance to stop it.", ""),
+        ("outp!ans", "A check outside the model can still stop it. For agents, limits on tools and data matter even more.", ""),
     ]),
     ("Jailbreak", _guard(), [
         ("msg>inp inp>llmx", "The attacker uses role-play or tricks. Nothing in the words looks forbidden.", "bad"),
         ("llmx>outp", "The model is talked out of its own rules.", "bad"),
         ("outp!ans", "Rules inside the model are not enough. The limit has to stand outside it.", ""),
     ]),
-    ("Adaptive attacker", _guard(), [
+    ("Attacker who adapts", _guard(), [
         ("msg!inp", "The first try is refused.", ""),
         ("inp>msg", "The attacker studies the refusal and learns from it.", "bad"),
         ("msg>inp inp>llmx llmx>outp", "The next try is shaped to pass the checks it has seen.", "bad"),
@@ -552,11 +552,11 @@ RACE = ([
     ("AI system", "ai", [("target", "The AI at work", "")]),
     ("Defender, with AI", "data", [("watch", "Watch", "see what got through"), ("retest", "Retest", "attack ourselves first")]),
 ], [
-    ("probe!shield", "**Probe.** The attacker sends many messages to learn what is refused.", ""),
-    ("probe>adapt2", "**Adapt.** AI studies the refusals and writes new attacks, fast and cheap.", "bad"),
-    ("adapt2>shield shield>target", "**Slip through.** A changed attack passes the old checks.", "bad"),
-    ("target>watch watch>retest", "**Learn.** The defender sees it, and runs the same attack against its own system.", ""),
-    ("retest>harden harden>shield", "**Harden.** What was learned becomes a new rule.", "ok"),
+    ("probe!shield", "The attacker sends many messages to learn what is refused.", ""),
+    ("probe>adapt2", "AI studies the refusals and writes new attacks, fast and cheap.", "bad"),
+    ("adapt2>shield shield>target", "A changed attack passes the old checks.", "bad"),
+    ("target>watch watch>retest", "The defender sees it, and runs the same attack against its own system.", ""),
+    ("retest>harden harden>shield", "What was learned becomes a new rule.", "ok"),
     ("adapt2!shield", "The same attack is now stopped. Then the race starts again.", "ok"),
 ])
 
@@ -576,5 +576,5 @@ QUESTIONS = [
     ("What will it cost to run?", "Send each task to the smallest model that can do it, and keep the hardware busy.", [("Orange BD", "model routing and token cost control"), ("Oracle", "GPU utilization raised from 51% to 82%")]),
     ("Will it hold on the busiest day?", "Measure the traffic first, size for the peak, and let the edge take most of the load.", [("Oracle", "national live streaming, designed for 10M+ concurrent viewers"), ("bKash", "event-driven design for 2.8 million events per hour")]),
     ("Is our data safe?", "Keep sensitive data in a small zone that few services can reach, and log every access.", [("bKash", "payment system reviewed, redesigned and made ready for PCI-DSS")]),
-    ("Who is in charge, people or AI?", "AI proposes, a person approves, and the rules are written down.", [("Orange BD", "50+ AI agents under configured rules, with human review"), ("Cities Deliver", "proposal in which people make the decisions")]),
+    ("Who is in charge, people or AI?", "AI proposes, a person approves, and the rules are written down.", [("Orange BD and Auburn research", "50+ AI agents under configured rules, with human review"), ("Cities Deliver", "proposal in which people make the decisions")]),
 ]
