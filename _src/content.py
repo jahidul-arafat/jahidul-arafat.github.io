@@ -228,7 +228,7 @@ CITY_DECISIONS = ["**AI never approves.** This is slower than full automation. I
 # what, years and status, one or two sentences
 OTHER = [
     ("A national web platform moved to the cloud", "2022 to 2024, live", "I designed the move of a large number of government websites and their database."),
-    ("ERP and cloud migration for a global non-profit", "2022 to 2024, live", "I led solution design for the ERP and its move to the cloud, for an organization that works in more than 50 countries."),
+    ("ERP and cloud migration for an NGO", "2022 to 2024, live", "I led solution design for the ERP and its move to the cloud, for one of the world's largest NGOs."),
     ("A claims system that cut resolution time by 40%", "Since 2025, delivered", "I was enterprise architect for this system, built for an international organization in Southeast Asia."),
     ("AI for a US real estate platform", "2025 to present, live", "I am its AI architect, and managed the development team."),
     ("A national e-services platform", "2026, in progress", "I wrote the initial technical design, presented it to government and funders, and lead the AI design."),
