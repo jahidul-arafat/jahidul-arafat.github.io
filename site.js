@@ -141,7 +141,7 @@ if (list) {
     x.append(p);
   });
   // Addresses from earlier versions of the site
-  const moved = { cities: 'city', map: 'impact', results: 'stores', quantization: 'inside', honest: 'codecite', questions: 'advising.html#useful', approach: 'advising.html#approach', contact: 'advising.html#contact', codecite: 'research.html#codecite', code: 'research.html#code' };
+  const moved = { cities: 'city', map: 'impact', results: 'stores', fraud: 'payments', quantization: 'inside', honest: 'codecite', questions: 'advising.html#useful', approach: 'advising.html#approach', contact: 'advising.html#contact', codecite: 'research.html#codecite', code: 'research.html#code' };
   const show = () => {
     if (location.hash === '#main') return;
     let id = '';
